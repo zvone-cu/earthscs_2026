@@ -23,6 +23,7 @@
     <ProjectName>earthscr</ProjectName>
     <SccProjectName />
     <SccLocalPath />
+    <ProjectGuid>{FA0E2271-ADCD-4359-8DE6-274FE8454BDD}</ProjectGuid>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
