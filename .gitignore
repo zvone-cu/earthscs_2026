@@ -1,0 +1,21 @@
+# Visual Studio privremene datoteke
+.vs/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.aps
+*.suo
+*.ncb
+*.db-shm
+*.db-wal
+
+# Datoteke koje nastaju kompajliranjem
+*.obj
+*.log
+*.tlog
+*.lastbuildstate
+*.pdb
+*.idb
+*.ilk
+*.exe
+*.scr
