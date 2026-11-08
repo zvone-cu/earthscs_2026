@@ -91,7 +91,7 @@ BOOL bailout(void)
 {
 	MSG msg;
 
-#define PEEKERWOOD(x) PeekMessage(&msg, hWndMain, x, x, PM_NOREMOVE | PM_NOYIELD)
+#define PEEKERWOOD(x) PeekMessage(&msg, hWndMain, x, x, PM_REMOVE | PM_NOYIELD)
 
 	/* Why not use WM_KEYFIRST / WM_KEYLAST and WM_MOUSEFIRST / WM_MOUSELAST
 	   instead of all this code-barf?  Because Redmond Kiddies Kode Club
@@ -112,7 +112,8 @@ BOOL bailout(void)
 	if (bailedOut ||
 		PEEKERWOOD(WM_LBUTTONDOWN) || PEEKERWOOD(WM_MBUTTONDOWN) ||
 		PEEKERWOOD(WM_RBUTTONDOWN) || PEEKERWOOD(WM_KEYDOWN) ||
-		PEEKERWOOD(WM_KEYUP) || PEEKERWOOD(WM_MOUSEMOVE)
+		PEEKERWOOD(WM_KEYUP) || PEEKERWOOD(WM_SYSKEYDOWN) ||
+		PEEKERWOOD(WM_MOUSEMOVE)
 	   ) {		
 #ifdef Mdiag
 		char s[120];
@@ -139,7 +140,13 @@ BOOL bailout(void)
 			Blooie("Rbail: ");	
 		}
 #endif		
-		return bailedOut = TRUE;
+		bailedOut = TRUE;
+		if (hWndMain != NULL) {
+			PostMessage(hWndMain, WM_CLOSE, 0, 0);
+		} else {
+			PostQuitMessage(0);
+		}
+		return TRUE;
 	}
 	return FALSE; 
 }
