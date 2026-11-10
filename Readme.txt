@@ -2,8 +2,10 @@
                     Earth Screen Saver for Windows
                                                 
                       Version 4.0 Release Notes
-                      by John Walker, Zvonimir Èunko
-                       http://www.fourmilab.ch/
+
+                      by John Walker, http://www.fourmilab.ch/
+                         Zvonimir Èunko
+                       
                                     
 INTRODUCTION
 ============
@@ -34,17 +36,9 @@ to see if there has been an update subsequent to this release.
 INSTALLATION
 ============
 
-The Earth Screen Saver works only on 32-bit Windows systems such as
-Windows 95 and Windows NT; it cannot be used on Windows 3.x.  To
-install the Earth Screen Saver, download the archive EARTHSCR.ZIP and
-extract the files from it with PKUNZIP.  You will obtain:
+Right-click on EARTH.SCR and select "Install" from the pop-up menu.  This will copy the
+screen saver to your Windows system directory and display configuration dialog.
 
-    EARTH.SCR       - Screen saver module
-    README.TXT      - This document
-                
-Copy EARTH.SCR to your Windows directory (usually C:\WINDOWS), then
-from the Desktop option of the Control Panel, choose "Earth" as your
-screen saver and use "Settings.." to select the view you prefer.
 
 CONFIGURATION
 =============
@@ -135,3 +129,13 @@ CONTROL.INI file, which allows settings to be saved for non-administrator
 users.
 
 Version 4.0 (10 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.
+
+
+
+TESTING
+=======
+Command arguments: 
+/s - shows active screensaver (earth)
+
+Test rig:  uncomment line 20 in Screamsv.c
+#define SCREAM_SAVER
