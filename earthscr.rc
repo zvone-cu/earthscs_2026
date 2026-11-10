@@ -30,7 +30,7 @@ DLG_SCRNSAVECONFIGURE DIALOGEX 34, 32, 200, 266
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
     WS_SYSMENU
 CAPTION "Earth Screen Saver"
-FONT 8, "Helv", 0, 0, 0x0
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
 BEGIN
     CONTROL         "&Sun (day side)",IDC_VF_SUN,"Button",BS_AUTORADIOBUTTON,
                     21,41,59,10
@@ -69,8 +69,8 @@ BEGIN
     LTEXT           "Min",IDC_STATIC,82,149,12,8
     LTEXT           "Sec",IDC_STATIC,122,149,13,8
     GROUPBOX        "Longitude",IDC_STATIC,14,132,171,36
-    CTEXT           "Version 3.1 -- July 2006",IDC_STATIC,38,6,120,8
-    CTEXT           "by John Walker ",IDC_STATIC,31,16,134,8
+    CTEXT           "Version 4.0 -- November 2026",IDC_STATIC,38,6,120,8
+    CTEXT           "by John Walker, Zvonimir Cunko ",IDC_STATIC,31,16,134,8
     CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",
                     IDC_STATIC,10,215,176,22
     LTEXT           "kilometres",IDC_STATIC,151,71,34,8
@@ -82,7 +82,7 @@ END
 DLG_CREDITS DIALOG  0, 0, 186, 175
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Earth Image Information"
-FONT 8, "MS Sans Serif"
+FONT 8, "MS Shell Dlg"
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,68,145,50,14
     CONTROL         115,IDC_STATIC,"Static",SS_BITMAP | SS_REALSIZEIMAGE,58,
@@ -224,7 +224,7 @@ BEGIN
     idsFormats              "%02d%s%02d%s%02d"
     3001                    "%d%s%02d%s%02d %s"
     3003                    "%ld%s%02d%s%02ld"
-    3004                    "%d°"
+    3004                    "%dï¿½"
     3005                    "%d'"
 END
 

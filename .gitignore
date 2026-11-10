@@ -18,4 +18,4 @@
 *.idb
 *.ilk
 *.exe
-*.scr
+//*.scr
