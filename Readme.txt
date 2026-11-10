@@ -4,7 +4,7 @@
                       Version 4.0 Release Notes
 
                       by John Walker, http://www.fourmilab.ch/
-                         Zvonimir Èunko
+                         Zvonimir ÄŒunko
                        
                                     
 INTRODUCTION
@@ -32,6 +32,31 @@ If you obtained this file from a site other than www.fourmilab.ch, you
 may want to check:
     http://www.fourmilab.ch/earthscr/
 to see if there has been an update subsequent to this release.
+
+
+
+TECHNOLOGIES USED
+=================
+- Language: C (ISO C)
+- Platform / API: Win32 API, Windows GDI (Graphics Device Interface), Windows Screen Saver Library (scrnsave.lib)
+- IDE / Toolchain: Microsoft Visual Studio 2022 (MSVC compiler, v143 toolset), supporting both Win32 (x86) and native x64 configurations
+- Graphics & Imagery: NASA MODIS (Terra satellite) cloudless Earth and nighttime city lights imagery, palette-based raster rendering, Win32 DIB (Device-Independent Bitmaps)
+- Astronomy & Calculations: Custom C implementation of astronomical algorithms for solar position, lunar ephemerides, Greenwich Mean Sidereal Time (GMST), and coordinate transformations
+- Configuration Storage: Windows Registry (HKEY_CURRENT_USER)
+
+
+
+
+TESTING
+=======
+Command arguments: 
+/s - shows active screensaver (earth)
+
+Test rig:  uncomment line 20 in Screamsv.c
+#define SCREAM_SAVER
+
+
+
 
 INSTALLATION
 ============
@@ -102,6 +127,8 @@ turn it off).  Home Planet is in the public domain.
 For more information about Home Planet, visit the World-Wide Web page:
 
     http://www.fourmilab.ch/homeplanet/
+
+
     
 UPDATE LOG
 ==========
@@ -129,13 +156,3 @@ CONTROL.INI file, which allows settings to be saved for non-administrator
 users.
 
 Version 4.0 (10 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.
-
-
-
-TESTING
-=======
-Command arguments: 
-/s - shows active screensaver (earth)
-
-Test rig:  uncomment line 20 in Screamsv.c
-#define SCREAM_SAVER
