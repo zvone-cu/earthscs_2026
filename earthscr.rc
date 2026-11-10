@@ -70,7 +70,7 @@ BEGIN
     LTEXT           "Sec",IDC_STATIC,122,149,13,8
     GROUPBOX        "Longitude",IDC_STATIC,14,132,171,36
     CTEXT           "Version 4.0 -- November 2026",IDC_STATIC,38,6,120,8
-    CTEXT           "by John Walker, Zvonimir Cunko ",IDC_STATIC,31,16,134,8
+    CTEXT           "by John Walker, Zvone Cunko ",IDC_STATIC,31,16,134,8
     CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",
                     IDC_STATIC,10,215,176,22
     LTEXT           "kilometres",IDC_STATIC,151,71,34,8
