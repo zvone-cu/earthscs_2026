@@ -10,6 +10,7 @@
 
 #ifdef RC_INVOKED
 #include <winres.h>
+#include <scrnsave.h>
 #else
 #include <windows.h>
 #include <winbase.h>

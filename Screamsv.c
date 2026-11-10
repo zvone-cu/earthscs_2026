@@ -200,8 +200,16 @@ endTest:
 				break;
 
 			case SCREAMSV_IDM_T_SETTINGS:
-				DialogBox(hMainInstance, MAKEINTRESOURCE(DLG_SCRNSAVECONFIGURE),
-					hWnd, ScreenSaverConfigureDialog);
+				{
+					INT_PTR res = DialogBox(hMainInstance, MAKEINTRESOURCE(DLG_SCRNSAVECONFIGURE),
+						hWnd, ScreenSaverConfigureDialog);
+					if (res == -1) {
+						DWORD err = GetLastError();
+						char buf[128];
+						wsprintf(buf, "DialogBox failed with error %lu", err);
+						MessageBox(hWnd, buf, "Error", MB_OK);
+					}
+				}
 				break;
 
 			default:
