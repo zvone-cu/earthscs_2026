@@ -1,8 +1,8 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 3.1 Release Notes
-                           by John Walker
+                      Version 4.0 Release Notes
+                      by John Walker, Zvonimir Èunko
                        http://www.fourmilab.ch/
                                     
 INTRODUCTION
@@ -134,3 +134,4 @@ XP and later.  Settings are now stored in the registry instead of the
 CONTROL.INI file, which allows settings to be saved for non-administrator
 users.
 
+Version 4.0 (10 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.
