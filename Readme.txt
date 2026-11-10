@@ -38,10 +38,14 @@ to see if there has been an update subsequent to this release.
 TECHNOLOGIES USED
 =================
 - Language: C (ISO C)
-- Platform / API: Win32 API, Windows GDI (Graphics Device Interface), Windows Screen Saver Library (scrnsave.lib)
-- IDE / Toolchain: Microsoft Visual Studio 2022 (MSVC compiler, v143 toolset), supporting both Win32 (x86) and native x64 configurations
-- Graphics & Imagery: NASA MODIS (Terra satellite) cloudless Earth and nighttime city lights imagery, palette-based raster rendering, Win32 DIB (Device-Independent Bitmaps)
-- Astronomy & Calculations: Custom C implementation of astronomical algorithms for solar position, lunar ephemerides, Greenwich Mean Sidereal Time (GMST), and coordinate transformations
+- Platform / API: Win32 API, Windows GDI (Graphics Device Interface), 
+  Windows Screen Saver Library (scrnsave.lib)
+- IDE / Toolchain: Microsoft Visual Studio 2022 (MSVC compiler, v143 toolset), 
+  supporting both Win32 (x86) and native x64 configurations
+- Graphics & Imagery: NASA MODIS (Terra satellite) cloudless Earth and nighttime 
+  city lights imagery, palette-based raster rendering, Win32 DIB (Device-Independent Bitmaps)
+- Astronomy & Calculations: Custom C implementation of astronomical algorithms 
+  for solar position, lunar ephemerides, Greenwich Mean Sidereal Time (GMST), and coordinate transformations
 - Configuration Storage: Windows Registry (HKEY_CURRENT_USER)
 
 
@@ -61,8 +65,13 @@ Test rig:  uncomment line 20 in Screamsv.c
 INSTALLATION
 ============
 
-Right-click on EARTH.SCR and select "Install" from the pop-up menu.  This will copy the
-screen saver to your Windows system directory and display configuration dialog.
+You can use provided build in /Output folder, or compile source yourself 
+and then rename EARTHSCR.exe in x64/Release folder into EARTHSCR.scr.
+You can use VS2022 as recommended IDE.
+Then right-click on `EARTHSCR.scr` and select "Install" from the pop-up menu. 
+This will copy the screen saver to your Windows system directory and display
+ configuration dialog.
+
 
 
 CONFIGURATION

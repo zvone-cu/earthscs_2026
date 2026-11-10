@@ -47,7 +47,9 @@ to see if there has been an update subsequent to this release.
 
 ## Installation
 
-Right-click on `EARTH.SCR` and select "Install" from the pop-up menu. This will copy the screen saver to your Windows system directory and display configuration dialog.
+You can use provided build in /Output folder, or compile source yourself and then rename EARTHSCR.exe in x64/Release folder into EARTHSCR.scr.  
+You can use VS2022 as recommended IDE.  
+Then right-click on `EARTHSCR.scr` and select "Install" from the pop-up menu. This will copy the screen saver to your Windows system directory and display configuration dialog.
 
 ---
 
