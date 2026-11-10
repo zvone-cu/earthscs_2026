@@ -2,6 +2,7 @@
 .vs/
 [Dd]ebug/
 [Rr]elease/
+Backup/
 *.user
 *.aps
 *.suo
@@ -19,3 +20,4 @@
 *.ilk
 *.exe
 //*.scr
+mod1.*
