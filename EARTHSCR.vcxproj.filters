@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{74a50364-a25b-40a2-8595-feacf122cfa7}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;rc;def;r;odl;hpj;bat;for;f90</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{444d1037-1b6b-40ac-af44-90c8b0289a55}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;fi;fd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{d86e8ffc-ab71-4296-905e-ba386038c0f1}</UniqueIdentifier>
+      <Extensions>ico;cur;bmp;dlg;rc2;rct;bin;cnt;rtf;gif;jpg;jpeg;jpe</Extensions>
+    </Filter>
+    <Filter Include="Documentation">
+      <UniqueIdentifier>{f3e3829f-5884-4341-905a-b559428322d9}</UniqueIdentifier>
+      <Extensions>txt;doc</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Astro.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Earth.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Screamsv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Scrnsave.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Suncalc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="viewfrom.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Earthscr.def">
+      <Filter>Source Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="earthscr.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Sunclock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="linalg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="HPSSAVE.ICO">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="nasa2kds.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="nasa2knight.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="snasa.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Log.txt">
+      <Filter>Documentation</Filter>
+    </Text>
+    <Text Include="Readme.txt">
+      <Filter>Documentation</Filter>
+    </Text>
+  </ItemGroup>
+</Project>
