@@ -207,7 +207,7 @@ endTest:
 						DWORD err = GetLastError();
 						char buf[128];
 						wsprintf(buf, "DialogBox failed with error %lu", err);
-						MessageBox(hWnd, buf, "Error", MB_OK);
+						//MessageBox(hWnd, buf, "Error", MB_OK);
 					}
 				}
 				break;
