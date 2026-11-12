@@ -5,7 +5,7 @@
 ### Version 4.0 Release Notes
 
 **by  John Walker**, [http://www.fourmilab.ch/](http://www.fourmilab.ch/)  
-**, Zvone Cunko**, <zvone.cu@gmail.com> (email/paypal)   
+**, Zvone C.**, <zvone.cu@gmail.com> (email/paypal)   
 
 ---
 
