@@ -143,7 +143,7 @@ extern int imageSize;			// Image size
 
 /* Dialogue service functions. */
 
-#define DialogueProc(name) INT_PTR CALLBACK name(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+#define DialogueProc(name) BOOL FAR PASCAL name(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 
 //  Calculation functions from ASTRO.C
 
