@@ -33,12 +33,6 @@
 #define IDC_ABOUT_IMAGE                 1018
 #define IDC_CONF_NIGHT_LIGHTS           1019
 #define idsInsuffMemory                 1020
-#define idsScreenSaver                  1021
-#define idsAppName                      1022
-#define idsNoHelpMemory                 1023
-#define idsHelpFile                     1024
-#define idsDefKeyword                   1025
-#define IDS_DESCRIPTION                 1027
 #define IDS_AUTO                        2000
 #define IDS_BILLSHIT_NORTH              2001
 #define IDS_BILLSHIT_SOUTH              2002
@@ -57,7 +51,6 @@
 #define DCONF_SHOW_SOLARSYS             5421
 #define DCONF_STAR_MAGLIM               5423
 #define DCONF_SHOW_TIMER                5424
-#define ID_APP                          101
 #ifndef IDC_STATIC
 #define IDC_STATIC                      -1
 #endif

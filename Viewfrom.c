@@ -704,7 +704,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
     struct tm ct, lt;
 	DWORD drawStart;							// Time this draw began
 	int timeYet;								// Time to update ?
-	long cctime;
+	time_t cctime;
     int xl;
 
 #define Bres(x) ((long) ((x) * (1800 / PI)))	// Fixed point latitude and longitude for tests
