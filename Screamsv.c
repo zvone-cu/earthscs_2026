@@ -202,7 +202,7 @@ endTest:
 			case SCREAMSV_IDM_T_SETTINGS:
 				{
 					INT_PTR res = DialogBox(hMainInstance, MAKEINTRESOURCE(DLG_SCRNSAVECONFIGURE),
-						hWnd, ScreenSaverConfigureDialog);
+						hWnd, (DLGPROC) ScreenSaverConfigureDialog);
 					if (res == -1) {
 						DWORD err = GetLastError();
 						char buf[128];

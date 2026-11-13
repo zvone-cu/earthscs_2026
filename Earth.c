@@ -160,7 +160,7 @@ WindowProc(ScreenSaverProc)
     RECT cr;							// Client rectangle
     int minsize;						// Short direction in window
     static int offX, offY;				// Offset of image within window
-    static long cctime;					// Time to display (real or simulated) */
+    static time_t cctime;					// Time to display (real or simulated) */
     static long rptime = 0;				// Last time image shifted
     static DWORD calctime;				// Calculation time in ticks
     static WORD minlapse = 0;			// Minutes elapsed since last calculation
