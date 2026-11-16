@@ -65,7 +65,7 @@ static LPBITMAPINFOHEADER palMapStart(LPBITMAPINFOHEADER bh, int *bmode)
 {
 	WORD i, ncol, offbits;
 	LPBITMAPINFOHEADER bm = NULL;
-	unsigned short *palidx;
+	RGBQUAD *rgbColors;
     
     assert(pmBuf == NULL);
 	ncol = (WORD) (bh->biClrUsed == 0 ? (1L << bh->biBitCount) : bh->biClrUsed);
@@ -75,12 +75,15 @@ static LPBITMAPINFOHEADER palMapStart(LPBITMAPINFOHEADER bh, int *bmode)
 		bm = GlobalLock(pmBuf);
 	}
 	if (bm != NULL) {
-		*bmode = DIB_PAL_COLORS;
+		*bmode = DIB_RGB_COLORS;
 		memcpy(bm, bh, offbits);
 		bm->biClrUsed = bm->biClrImportant = 246;
-		palidx = (unsigned short *) ((LPBITMAPINFO) bm)->bmiColors; 
-		for (i = 0; i < bm->biClrUsed; i++) {
-			*palidx++ = (unsigned short) i;
+		rgbColors = ((LPBITMAPINFO) bm)->bmiColors; 
+		for (i = 0; i < bm->biClrUsed && i < 256; i++) {
+			rgbColors[i].rgbRed = logpal.palPalEntry[i].peRed;
+			rgbColors[i].rgbGreen = logpal.palPalEntry[i].peGreen;
+			rgbColors[i].rgbBlue = logpal.palPalEntry[i].peBlue;
+			rgbColors[i].rgbReserved = 0;
 		}
 		return bm;
 	}
