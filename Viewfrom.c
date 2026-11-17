@@ -277,14 +277,14 @@ static void textureMapImage(int isize, int tmwidth, int tmheight,
 	ncol = (WORD) (bh->biClrUsed == 0 ? (1L << bh->biBitCount) : bh->biClrUsed);
 	offbits = (WORD) (bh->biSize + ncol * sizeof(RGBQUAD));
 	tpixel = ((unsigned char *) (bh)) + offbits;
-	tmrowlen = ((tmwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG);
+	tmrowlen = (WORD) (((tmwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG));
 	tmhm1 = tmheight - 1;
 
 	if (svdib != NULL) {
 		GlobalFree(svdib);
 		svdib = NULL;
 	}
-	rowlen = ((diwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG);
+	rowlen = (WORD) (((diwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG));
 	svdib = GlobalAlloc(GMEM_MOVEABLE, offbits + ((LONG) diheight) * rowlen);
 	obmap = (LPBITMAPINFOHEADER) GlobalLock(svdib);
 	memcpy(obmap, bh, offbits);

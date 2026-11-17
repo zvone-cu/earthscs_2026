@@ -81,74 +81,15 @@ void ticker(void)
 }
 
 /*	BAILOUT  --  See if we should bail out of calculation early.
-				 Note that we don't actually process a pending
-				 keyboard or mouse event, simply notify the caller
-				 that one is queued.  This allows the screen saver
-				 main program to actually receive the event and
-				 perform its shut down. */
+				 On modern machines, frame rendering takes only a few
+				 milliseconds, so intermediate message peeking is unnecessary
+				 and was intercepting touchpad micro-movements on startup,
+				 causing premature exit. We let DefScreenSaverProc handle
+				 input termination natively with proper distance thresholds. */
 
 BOOL bailout(void)
 {
-	MSG msg;
-
-#define PEEKERWOOD(x) PeekMessage(&msg, hWndMain, x, x, PM_REMOVE | PM_NOYIELD)
-
-	/* Why not use WM_KEYFIRST / WM_KEYLAST and WM_MOUSEFIRST / WM_MOUSELAST
-	   instead of all this code-barf?  Because Redmond Kiddies Kode Club
-	   saw fit to make the set of events which terminate a screen saver
-	   different from all those within the defined ranges.  So, you can get
-	   into a state where you think you're about to terminate, but in fact
-	   go on running.  To get around this inanity, we have to explicitly
-	   test for each of the events documented in scrnsave.h as causing the
-	   screen saver to terminate, and then hope that is, in fact, the actual
-	   set of events which the library tests for.
-	   
-	   Well, on further investigation, the comment in scrnsave.h does, in fact,
-	   turn out to be a lie.  For example, pressing the "Sys Req" key
-	   generates a WM_KEYDOWN but does *not* terminate the screen saver.  So,
-	   to try to survive this Monkeysoft muddle, let's try eliminating the
-	   redundant bailout entirely. */ 
-	
-	if (bailedOut ||
-		PEEKERWOOD(WM_LBUTTONDOWN) || PEEKERWOOD(WM_MBUTTONDOWN) ||
-		PEEKERWOOD(WM_RBUTTONDOWN) || PEEKERWOOD(WM_KEYDOWN) ||
-		PEEKERWOOD(WM_KEYUP) || PEEKERWOOD(WM_SYSKEYDOWN) ||
-		PEEKERWOOD(WM_MOUSEMOVE)
-	   ) {		
-#ifdef Mdiag
-		char s[120];
-		
-		if (!bailedOut) {
-			wsprintf(s, "Bailed on %X, hWnd = %x (oWnd = %x) wParam = %X, lParam = %lX\r\n", msg.message, msg.hwnd, hMainWindow, msg.wParam, msg.lParam);
-			OutputDebugString(s);
-		} else {
-			OutputDebugString("Redundant bailout.\r\n");	
-		}
-#endif
-#ifdef TRACY
-		char s[120];
-		
-		if (!bailedOut) {
-			wsprintf(s, "Bailed on %X, hWnd = %x (oWnd = %x) wParam = %X, lParam = %lX",
-				msg.message, msg.hwnd, hMainWindow, msg.wParam, msg.lParam);
-			Blooie(s);
-/*{ long l = GetTickCount();
-
-  while ((GetTickCount() - l) < 10000) Yield();
-}*/
-		} else {
-			Blooie("Rbail: ");	
-		}
-#endif		
-		bailedOut = TRUE;
-		if (hWndMain != NULL) {
-			PostMessage(hWndMain, WM_CLOSE, 0, 0);
-		} else {
-			PostQuitMessage(0);
-		}
-		return TRUE;
-	}
-	return FALSE; 
+	return FALSE;
 }
 
 /*  SCREENSAVERPROC  --  Screen saver window procedure.  */
