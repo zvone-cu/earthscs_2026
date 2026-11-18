@@ -8,12 +8,15 @@
 
 //#define TRACY				// Define to trace events with Blooie()
 
+#ifdef RC_INVOKED
+#include <winres.h>
+#include <scrnsave.h>
+#else
 #include <windows.h>
 #include <winbase.h>
 #include <scrnsave.h>
 #include <string.h>
 #include <time.h>
-#ifndef RC_INVOKED
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
@@ -136,7 +139,7 @@ extern char *tzName[2];			// Time zone names
 extern int viewfrom;			// Selected view
 extern int imageSize;			// Image size
 
-#define WindowProc(x) LONG FAR PASCAL x(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+#define WindowProc(x) LRESULT CALLBACK x(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 
 /* Dialogue service functions. */
 

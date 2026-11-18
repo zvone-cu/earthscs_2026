@@ -1,9 +1,11 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 3.1 Release Notes
-                           by John Walker
-                       http://www.fourmilab.ch/
+                      Version 4.0 Release Notes
+
+                      by  John Walker, http://www.fourmilab.ch/
+                      , Zvone C., zvone.cu@gmail.com (email/paypal)   
+                       
                                     
 INTRODUCTION
 ============
@@ -31,20 +33,46 @@ may want to check:
     http://www.fourmilab.ch/earthscr/
 to see if there has been an update subsequent to this release.
 
+
+
+TECHNOLOGIES USED
+=================
+- Language: C (ISO C)
+- Platform / API: Win32 API, Windows GDI (Graphics Device Interface), 
+  Windows Screen Saver Library (scrnsave.lib)
+- IDE / Toolchain: Microsoft Visual Studio 2022 (MSVC compiler, v143 toolset), 
+  supporting both Win32 (x86) and native x64 configurations
+- Graphics & Imagery: NASA MODIS (Terra satellite) cloudless Earth and nighttime 
+  city lights imagery, palette-based raster rendering, Win32 DIB (Device-Independent Bitmaps)
+- Astronomy & Calculations: Custom C implementation of astronomical algorithms 
+  for solar position, lunar ephemerides, Greenwich Mean Sidereal Time (GMST), and coordinate transformations
+- Configuration Storage: Windows Registry (HKEY_CURRENT_USER)
+
+
+
+
+TESTING
+=======
+Command arguments: 
+/s - shows active screensaver (earth)
+
+Test rig:  uncomment line 20 in Screamsv.c
+#define SCREAM_SAVER
+
+
+
+
 INSTALLATION
 ============
 
-The Earth Screen Saver works only on 32-bit Windows systems such as
-Windows 95 and Windows NT; it cannot be used on Windows 3.x.  To
-install the Earth Screen Saver, download the archive EARTHSCR.ZIP and
-extract the files from it with PKUNZIP.  You will obtain:
+You can use provided build in /Output folder, or compile source yourself 
+and then rename EARTHSCR.exe in x64/Release folder into EARTHSCR.scr.
+You can use VS2022 as recommended IDE.
+Then right-click on `EARTHSCR.scr` and select "Install" from the pop-up menu. 
+This will copy the screen saver to your Windows system directory and display
+ configuration dialog.
 
-    EARTH.SCR       - Screen saver module
-    README.TXT      - This document
-                
-Copy EARTH.SCR to your Windows directory (usually C:\WINDOWS), then
-from the Desktop option of the Control Panel, choose "Earth" as your
-screen saver and use "Settings.." to select the view you prefer.
+
 
 CONFIGURATION
 =============
@@ -108,6 +136,8 @@ turn it off).  Home Planet is in the public domain.
 For more information about Home Planet, visit the World-Wide Web page:
 
     http://www.fourmilab.ch/homeplanet/
+
+
     
 UPDATE LOG
 ==========
@@ -134,3 +164,4 @@ XP and later.  Settings are now stored in the registry instead of the
 CONTROL.INI file, which allows settings to be saved for non-administrator
 users.
 
+Version 4.0 (10 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.

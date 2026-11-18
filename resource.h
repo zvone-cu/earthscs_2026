@@ -51,7 +51,9 @@
 #define DCONF_SHOW_SOLARSYS             5421
 #define DCONF_STAR_MAGLIM               5423
 #define DCONF_SHOW_TIMER                5424
+#ifndef IDC_STATIC
 #define IDC_STATIC                      -1
+#endif
 
 // Next default values for new objects
 // 

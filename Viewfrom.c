@@ -65,7 +65,7 @@ static LPBITMAPINFOHEADER palMapStart(LPBITMAPINFOHEADER bh, int *bmode)
 {
 	WORD i, ncol, offbits;
 	LPBITMAPINFOHEADER bm = NULL;
-	unsigned short *palidx;
+	RGBQUAD *rgbColors;
     
     assert(pmBuf == NULL);
 	ncol = (WORD) (bh->biClrUsed == 0 ? (1L << bh->biBitCount) : bh->biClrUsed);
@@ -75,12 +75,15 @@ static LPBITMAPINFOHEADER palMapStart(LPBITMAPINFOHEADER bh, int *bmode)
 		bm = GlobalLock(pmBuf);
 	}
 	if (bm != NULL) {
-		*bmode = DIB_PAL_COLORS;
+		*bmode = DIB_RGB_COLORS;
 		memcpy(bm, bh, offbits);
 		bm->biClrUsed = bm->biClrImportant = 246;
-		palidx = (unsigned short *) ((LPBITMAPINFO) bm)->bmiColors; 
-		for (i = 0; i < bm->biClrUsed; i++) {
-			*palidx++ = (unsigned short) i;
+		rgbColors = ((LPBITMAPINFO) bm)->bmiColors; 
+		for (i = 0; i < bm->biClrUsed && i < 256; i++) {
+			rgbColors[i].rgbRed = logpal.palPalEntry[i].peRed;
+			rgbColors[i].rgbGreen = logpal.palPalEntry[i].peGreen;
+			rgbColors[i].rgbBlue = logpal.palPalEntry[i].peBlue;
+			rgbColors[i].rgbReserved = 0;
 		}
 		return bm;
 	}
@@ -274,14 +277,14 @@ static void textureMapImage(int isize, int tmwidth, int tmheight,
 	ncol = (WORD) (bh->biClrUsed == 0 ? (1L << bh->biBitCount) : bh->biClrUsed);
 	offbits = (WORD) (bh->biSize + ncol * sizeof(RGBQUAD));
 	tpixel = ((unsigned char *) (bh)) + offbits;
-	tmrowlen = ((tmwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG);
+	tmrowlen = (WORD) (((tmwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG));
 	tmhm1 = tmheight - 1;
 
 	if (svdib != NULL) {
 		GlobalFree(svdib);
 		svdib = NULL;
 	}
-	rowlen = ((diwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG);
+	rowlen = (WORD) (((diwidth + (sizeof(LONG) - 1)) / sizeof(LONG)) * sizeof(LONG));
 	svdib = GlobalAlloc(GMEM_MOVEABLE, offbits + ((LONG) diheight) * rowlen);
 	obmap = (LPBITMAPINFOHEADER) GlobalLock(svdib);
 	memcpy(obmap, bh, offbits);
@@ -704,7 +707,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
     struct tm ct, lt;
 	DWORD drawStart;							// Time this draw began
 	int timeYet;								// Time to update ?
-	long cctime;
+	time_t cctime;
     int xl;
 
 #define Bres(x) ((long) ((x) * (1800 / PI)))	// Fixed point latitude and longitude for tests
