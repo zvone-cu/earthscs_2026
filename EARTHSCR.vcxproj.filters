@@ -81,4 +81,7 @@
       <Filter>Documentation</Filter>
     </Text>
   </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="earthscr.manifest" />
+  </ItemGroup>
 </Project>
