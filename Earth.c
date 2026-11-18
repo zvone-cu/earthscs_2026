@@ -363,6 +363,23 @@ WindowProc(ScreenSaverProc)
 			busy = FALSE;
 			imageUp = TRUE;
             return 0;
+
+		case WM_MOUSEMOVE:
+			/* Windows can report the initial cursor repositioning as a
+			   movement when the full-screen saver window is created. */
+			if (!firstTick) {
+				return 0;
+			}
+			break;
+
+		case WM_ACTIVATE:
+		case WM_ACTIVATEAPP:
+			/* Ignore the transient deactivation generated while the
+			   screensaver is taking over the desktop. */
+			if (!firstTick && !wParam) {
+				return 0;
+			}
+			break;
     }
 	return DefScreenSaverProc(hWnd, Message, wParam, lParam);
 }
