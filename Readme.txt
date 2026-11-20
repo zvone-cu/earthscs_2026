@@ -1,7 +1,7 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 4.0 Release Notes
+                      Version 4.1 Release Notes
 
                       by  John Walker, http://www.fourmilab.ch/
                       , Zvone C., zvone.cu@gmail.com (email/paypal)   
@@ -164,4 +164,6 @@ XP and later.  Settings are now stored in the registry instead of the
 CONTROL.INI file, which allows settings to be saved for non-administrator
 users.
 
-Version 4.0 (18 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.
+Version 4.0 (10 Nov 2026): Fixed to work in Windows 10 and later 64-bit systems.
+
+Version 4.1 (20 Nov 2026): Displays earth only on main screen. Text changed to gray;
