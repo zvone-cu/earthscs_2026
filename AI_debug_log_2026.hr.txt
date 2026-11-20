@@ -356,3 +356,156 @@ Build je uspješno završen.
 Testiraj novu .scr datoteku u sistemskom direktoriju. Ako i dalje samo trepne, sljedeći korak je dodavanje logovanja u WM_CREATE, WM_PAINT i WM_DESTROY da se utvrdi da li se zatvara zbog poruke sistema ili zbog greške tokom generisanja slike.
 
 
+
+
+pređeno natrag na gemini
+========================
+
+gemini
+======
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > stupnjevi ispod slike zemlje su krivo ispisani recimo 15i?1 59 umjesto 15°59                                                                                                                           
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  SearchText  'Format|deg|min|°|\xb0|idsFormats' within earthscr.rc → Found 11 matches
+  ✓  ReadFile  earthscr.rc → Read lines 170-250 of 342 from earthscr.rc
+  ✓  SearchText  'idsFormats' within ./ → Found 4 matches
+  ✓  ReadFile  earthscr.rc → Read lines 220-240 of 342 from earthscr.rc
+  Fixing Degree Symbol in earthscr.rc: Fixing the degree formatting string resource (Format(4)) in earthscr.rc to correctly display the degree symbol (°) instead of corrupted characters.
+
+  ✓  Edit  earthscr.rc → Accepted (+1, -1)
+
+      229       idsFormats              "%02d%s%02d%s%02d"
+      230       3001                    "%d%s%02d%s%02d %s"
+      231       3003                    "%ld%s%02d%s%02ld"
+      232 -     3004                    "%di?1"
+      232 +     3004                    "%d°"
+      233       3005                    "%d'"
+      234   END
+      235
+
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > sad se ispred znaka stupnja iscrtava nekakvo veliko A s viticom na vrhu. vjerojatno  program koristi system encoding a ne utf-8                                                                        
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Fixing Degree Symbol ANSI Encoding in earthscr.rc: Updating resource 3004 in earthscr.rc to use the ANSI escape sequence \xb0 for the degree symbol instead of a UTF-8 multi-byte character.
+
+  ✓  Edit  earthscr.rc → Accepted (+1, -1)
+
+      229       idsFormats              "%02d%s%02d%s%02d"
+      230       3001                    "%d%s%02d%s%02d %s"
+      231       3003                    "%ld%s%02d%s%02ld"
+      232 -     3004                    "%d°"
+      232 +     3004                    "%d\xb0"
+      233       3005                    "%d'"
+      234   END
+      235
+
+  Completed Degree Symbol Encoding Fix: Concluding the bug fix for the degree symbol encoding in the screensaver coordinates display.
+
+
+✦ Ispravio sam kodiranje u earthscr.rc sa UTF-8 na ANSI heksadekadski zapis (\xb0). 
+
+  Umjesto višebajtnog UTF-8 znaka koji je uzrokovao pojavu znaka Â (veliko A s krovom) prije stupnjeva, sada se koristi ispravan jednobajtni ANSI znak stupnja (°), pa će se koordinate (npr. 15°59)
+  ispisivati ispravno bez nepotrebnih prefiksa.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > promjeni boju teksta iznad i ispod slike zemlje s tamnoplave na sivu                                                                                                                                   
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  ReadFile  Earth.c → Read lines 1-25 of 468 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+1, -1)
+
+      16   static RECT tickerRect;                    // Rectangle for ticker time display
+      17   static long tickerLast;                    // Last time ticker activated
+      18   static HDC hTickerDC;                    // DC for ticker
+      19 - static COLORREF skycolour = RGB(0, 0, 255); // Colour for legends
+      19 + static COLORREF skycolour = RGB(192, 192, 192); // Colour for legends
+      20
+      21   static TIME_ZONE_INFORMATION tzInfo;    // Time zone information
+      22   char *tzName[2] = { "", "" };            // Time zone names
+
+
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > vratio sam stari kod, korigiraj kod isto  kao par koraka prije  tako da cijela slika zemlje pada isključivo unutar glavnog ekrana ,bez koda koji reže sliku na drugim ekranima                         
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  ReadFile  Earth.c → Read lines 190-280 of 387 from Earth.c
+  ✓  ReadFile  Earth.c → Read lines 260-325 of 387 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+23, -6)
+
+      276   set_tm_time(&lt, TRUE);
+      277   set_tm_time(&ct, FALSE);
+      278   jt = faketime = jtime(&ct);
+      279 - GetClientRect(hWnd, &cr);
+      280 - minsize = min(cr.right, cr.bottom);
+      279 + {
+      280 +     RECT rcScreen;
+      281 +     POINT pt = { 0, 0 };
+      282 +     HMONITOR hMon = MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY);
+      283 +     MONITORINFO mi;
+      284 +     mi.cbSize = sizeof(MONITORINFO);
+      285 +     if (GetMonitorInfo(hMon, &mi)) {
+      286 +         rcScreen = mi.rcMonitor;
+      287 +     } else {
+      288 +         rcScreen.left = 0;
+      289 +         rcScreen.top = 0;
+      290 +         rcScreen.right = GetSystemMetrics(SM_CXSCREEN);
+      291 +         rcScreen.bottom = GetSystemMetrics(SM_CYSCREEN);
+      292 +     }
+      293 +     ScreenToClient(hWnd, (LPPOINT)&rcScreen);
+      294 +     ScreenToClient(hWnd, ((LPPOINT)&rcScreen) + 1);
+      295 +     cr = rcScreen;
+      296 + }
+      297 + minsize = min(cr.right - cr.left, cr.bottom - cr.top);
+      298   isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
+      282 - minsize = min(cr.right, (cr.bottom - (2 * (tmx.tmHeight + 1))));
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      299 + minsize = min(cr.right - cr.left, ((cr.bottom - cr.top) - (2 * (tmx.tmHeight + 1))));
+      300   if (isize > minsize) {
+      301       isize = minsize;
+      302   }
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      314      the constant parts of the map. */ 
+      315
+      316   if ((cctime - rptime) > (RepositionTime * 60L)) {
+      300 -     offX = (int) (((cr.right - isize) * ((long) rand())) / RAND_MAX);
+      301 -     offY = (int) ((((cr.bottom - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+      302 -     offY = max(offY, tmx.tmHeight + 1);
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      317 +     offX = cr.left + (int) ((((cr.right - cr.left) - isize) * ((long) rand())) / RAND_MAX);
+      318 +     offY = cr.top + (int) (((((cr.bottom - cr.top) - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+      319 +     offY = max(offY, cr.top + tmx.tmHeight + 1);
+      320       
+      321       /* Sigh.  If this is the first time, we must set the ticker
+      322          location to the window where we're going to paint the initial
+
+  ✓  ReadFile  Earth.c → Read lines 190-240 of 404 from Earth.c
+
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > sad  kad se otvori dialog za install screensavera  u kom je prikaz monitora sa screensaverom, mapa zemlje je zumirana umjesto cijele zemlje, inače screensaver radi dobro kad je aktivan               
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  ReadFile  Earth.c → Read lines 280-325 of 404 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+3, -1)
+
+      276   set_tm_time(&lt, TRUE);
+      277   set_tm_time(&ct, FALSE);
+      278   jt = faketime = jtime(&ct);
+      279 - {
+      279 + if (GetParent(hWnd) != NULL) {
+      280 +     GetClientRect(hWnd, &cr);
+      281 + } else {
+      282       RECT rcScreen;
+      283       POINT pt = { 0, 0 };
+      284       HMONITOR hMon = MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY);
+
+  Completed Preview and Fullscreen Sizing Fix: Concluding the fix for preview window sizing and full-screen primary monitor bounding.
+
+
+✦ Ispravio sam kod u Earth.c tako da provjerava je li prozor u načinu pregleda (preview dijalog, gdje je GetParent(hWnd) != NULL). 
+   - U preview načinu sada koristi stvarne dimenzije malog prozora (GetClientRect), pa se cijela zemlja ispravno smanji i stane unutar okvira za pregled.
+   - Kada se pokrene preko cijelog ekrana (/s), prozor je samostalni prozor (GetParent(hWnd) == NULL), pa se i dalje iscrtava i pozicionira isključivo unutar glavnog (primarnog) ekrana.
+   
+   
+   
+   
