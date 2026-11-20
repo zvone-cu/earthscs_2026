@@ -2,7 +2,7 @@
 
 ![Earth Screen Saver](earthscr.png)
 
-### Version 4.0 Release Notes
+### Version 4.1 Release Notes
 
 **by  John Walker**, [http://www.fourmilab.ch/](http://www.fourmilab.ch/)  
 **, Zvone C.**, <zvone.cu@gmail.com> (email/paypal)   
