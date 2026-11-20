@@ -276,10 +276,27 @@ WindowProc(ScreenSaverProc)
 			set_tm_time(&lt, TRUE);
 			set_tm_time(&ct, FALSE);
 			jt = faketime = jtime(&ct);
-            GetClientRect(hWnd, &cr);
-            minsize = min(cr.right, cr.bottom);
+            {
+                RECT rcScreen;
+                POINT pt = { 0, 0 };
+                HMONITOR hMon = MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY);
+                MONITORINFO mi;
+                mi.cbSize = sizeof(MONITORINFO);
+                if (GetMonitorInfo(hMon, &mi)) {
+                    rcScreen = mi.rcMonitor;
+                } else {
+                    rcScreen.left = 0;
+                    rcScreen.top = 0;
+                    rcScreen.right = GetSystemMetrics(SM_CXSCREEN);
+                    rcScreen.bottom = GetSystemMetrics(SM_CYSCREEN);
+                }
+                ScreenToClient(hWnd, (LPPOINT)&rcScreen);
+                ScreenToClient(hWnd, ((LPPOINT)&rcScreen) + 1);
+                cr = rcScreen;
+            }
+            minsize = min(cr.right - cr.left, cr.bottom - cr.top);
 			isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
-            minsize = min(cr.right, (cr.bottom - (2 * (tmx.tmHeight + 1))));
+            minsize = min(cr.right - cr.left, ((cr.bottom - cr.top) - (2 * (tmx.tmHeight + 1))));
 			if (isize > minsize) {
 				isize = minsize;
 			}
@@ -297,9 +314,9 @@ WindowProc(ScreenSaverProc)
                the constant parts of the map. */ 
             
             if ((cctime - rptime) > (RepositionTime * 60L)) {
-            	offX = (int) (((cr.right - isize) * ((long) rand())) / RAND_MAX);
-            	offY = (int) ((((cr.bottom - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
-				offY = max(offY, tmx.tmHeight + 1);
+            	offX = cr.left + (int) ((((cr.right - cr.left) - isize) * ((long) rand())) / RAND_MAX);
+            	offY = cr.top + (int) (((((cr.bottom - cr.top) - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+				offY = max(offY, cr.top + tmx.tmHeight + 1);
             	
             	/* Sigh.  If this is the first time, we must set the ticker
             	   location to the window where we're going to paint the initial
