@@ -276,7 +276,9 @@ WindowProc(ScreenSaverProc)
 			set_tm_time(&lt, TRUE);
 			set_tm_time(&ct, FALSE);
 			jt = faketime = jtime(&ct);
-            {
+            if (GetParent(hWnd) != NULL) {
+                GetClientRect(hWnd, &cr);
+            } else {
                 RECT rcScreen;
                 POINT pt = { 0, 0 };
                 HMONITOR hMon = MonitorFromPoint(pt, MONITOR_DEFAULTTOPRIMARY);
