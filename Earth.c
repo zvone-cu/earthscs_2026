@@ -16,7 +16,7 @@ static BOOL bailedOut = FALSE;			// Set when termination signal received
 static RECT tickerRect;					// Rectangle for ticker time display
 static long tickerLast;					// Last time ticker activated
 static HDC hTickerDC;					// DC for ticker
-static COLORREF skycolour = RGB(0, 0, 255); // Colour for legends
+static COLORREF skycolour = RGB(70, 70, 70); // Colour for legends
 
 static TIME_ZONE_INFORMATION tzInfo;	// Time zone information
 char *tzName[2] = { "", "" };			// Time zone names

@@ -89,3 +89,4 @@ For more information about Home Planet, visit the World-Wide Web page:
 - **Version 3.0 (12 Aug 2002):** Integrated "Scream Saver" library for easier testing. Fixed anachronisms in code dating from 16-bit days. Changed year format to display full four digit year number. Replaced topographic map with NASA cloudless Earth image. Fixed screen saver logic to be restartable for debugging under Scream Saver (this isn't necessary when run as an actual system screen saver).
 - **Version 3.1 (21 Jul 2006):** Ported to Visual Studio .NET and linked with its libraries in order to support dual-monitor configurations on Windows XP and later. Settings are now stored in the registry instead of the CONTROL.INI file, which allows settings to be saved for non-administrator users.
 - **Version 4.0 (10 Nov 2026):** Fixed to work in Windows 10 and later 64-bit systems.
+- **Version 4.1 (20 Nov 2026):** Displays earth only on main screen. Text changed to gray;
