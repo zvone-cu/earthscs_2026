@@ -189,6 +189,7 @@ typedef struct {
 } MONITOR_DATA;
 
 extern int GetMonitors(MONITOR_DATA* data);
+extern BOOL fChildPreview;
 
 //	From VIEWFROM.C
 

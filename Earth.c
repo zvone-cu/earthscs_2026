@@ -281,7 +281,7 @@ WindowProc(ScreenSaverProc)
                 MONITOR_DATA mdata;
                 int mcount = GetMonitors(&mdata);
                 RECT targetRect;
-                if (monitorChoice == 1 && mcount >= 2) {
+                if (!fChildPreview && monitorChoice == 1 && mcount >= 2) {
                     POINT ptTopLeft = { mdata.rc[0].left, mdata.rc[0].top };
                     POINT ptBottomRight = { mdata.rc[0].right, mdata.rc[0].bottom };
                     ScreenToClient(hWnd, &ptTopLeft);
@@ -290,7 +290,7 @@ WindowProc(ScreenSaverProc)
                     targetRect.top = ptTopLeft.y;
                     targetRect.right = ptBottomRight.x;
                     targetRect.bottom = ptBottomRight.y;
-                } else if (monitorChoice == 2 && mcount >= 2) {
+                } else if (!fChildPreview && monitorChoice == 2 && mcount >= 2) {
                     int idx = (mcount > 1) ? 1 : 0;
                     POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
                     POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
