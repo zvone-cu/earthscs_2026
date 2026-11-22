@@ -34,7 +34,6 @@
 #define IDC_CONF_NIGHT_LIGHTS           1019
 #define idsInsuffMemory                 1020
 #define IDC_RADIO1                      1020
-#define IDC_BUTTON1                     1021
 #define IDC_RADIO2                      1022
 #define IDC_RADIO3                      1023
 #define IDS_AUTO                        2000
