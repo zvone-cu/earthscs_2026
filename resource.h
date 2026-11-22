@@ -33,6 +33,10 @@
 #define IDC_ABOUT_IMAGE                 1018
 #define IDC_CONF_NIGHT_LIGHTS           1019
 #define idsInsuffMemory                 1020
+#define IDC_RADIO1                      1020
+#define IDC_BUTTON1                     1021
+#define IDC_RADIO2                      1022
+#define IDC_RADIO3                      1023
 #define IDS_AUTO                        2000
 #define IDS_BILLSHIT_NORTH              2001
 #define IDS_BILLSHIT_SOUTH              2002
@@ -51,9 +55,6 @@
 #define DCONF_SHOW_SOLARSYS             5421
 #define DCONF_STAR_MAGLIM               5423
 #define DCONF_SHOW_TIMER                5424
-#ifndef IDC_STATIC
-#define IDC_STATIC                      -1
-#endif
 
 // Next default values for new objects
 // 
@@ -61,7 +62,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        117
 #define _APS_NEXT_COMMAND_VALUE         101
-#define _APS_NEXT_CONTROL_VALUE         1020
+#define _APS_NEXT_CONTROL_VALUE         1024
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

@@ -47,6 +47,42 @@ int lonSec;
 
 static char szNightLights[] = "NightLights";
 BOOL nightLights;
+int monitorChoice = 3;
+
+BOOL CALLBACK EnumMonitorProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData) {
+    MONITOR_DATA* data = (MONITOR_DATA*) dwData;
+    MONITORINFO mi;
+    mi.cbSize = sizeof(MONITORINFO);
+    if (GetMonitorInfo(hMonitor, &mi)) {
+        if (data->count < 10) {
+            data->rc[data->count++] = mi.rcMonitor;
+        }
+    }
+    return TRUE;
+}
+
+int GetMonitors(MONITOR_DATA* data) {
+    data->count = 0;
+    EnumDisplayMonitors(NULL, NULL, EnumMonitorProc, (LPARAM) data);
+    if (data->count == 0) {
+        data->rc[0].left = 0;
+        data->rc[0].top = 0;
+        data->rc[0].right = GetSystemMetrics(SM_CXSCREEN);
+        data->rc[0].bottom = GetSystemMetrics(SM_CYSCREEN);
+        data->count = 1;
+    }
+    // Sort monitors by left coordinate
+    for (int i = 0; i < data->count - 1; i++) {
+        for (int j = i + 1; j < data->count; j++) {
+            if (data->rc[j].left < data->rc[i].left) {
+                RECT temp = data->rc[i];
+                data->rc[i] = data->rc[j];
+                data->rc[j] = temp;
+            }
+        }
+    }
+    return data->count;
+}
 
 /* RegisterDialogClasses -- Entry point for registering window
 							classes required by configuration dialog box. */
@@ -106,6 +142,24 @@ DialogueProc(ScreenSaverConfigureDialog)
 
 			CheckDlgButton(hDlg, IDC_CONF_NIGHT_LIGHTS, nightLights);
 
+			{
+				MONITOR_DATA mdata;
+				int numMonitors = GetMonitors(&mdata);
+				if (numMonitors < 2) {
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), FALSE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), FALSE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), FALSE);
+					monitorChoice = 3;
+				} else {
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+				}
+				CheckDlgButton(hDlg, IDC_RADIO1, monitorChoice == 1);
+				CheckDlgButton(hDlg, IDC_RADIO2, monitorChoice == 2);
+				CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice != 1 && monitorChoice != 2));
+			}
+
 			if (imageSize == 0) {
 				SetDlgItemText(hDlg, IDC_IMAGE_SIZE, rstring(IDS_AUTO));
 			} else {
@@ -139,6 +193,14 @@ DialogueProc(ScreenSaverConfigureDialog)
 					lonSgn = IsDlgButtonChecked(hDlg, IDC_CONF_LON_EAST);
 
 					nightLights = IsDlgButtonChecked(hDlg, IDC_CONF_NIGHT_LIGHTS);
+
+					if (IsDlgButtonChecked(hDlg, IDC_RADIO1)) {
+						monitorChoice = 1;
+					} else if (IsDlgButtonChecked(hDlg, IDC_RADIO2)) {
+						monitorChoice = 2;
+					} else {
+						monitorChoice = 3;
+					}
 
 					siteAlt = GetDlgItemInt(hDlg, IDC_CONF_ALTITUDE, NULL, FALSE);
 
@@ -183,7 +245,7 @@ DialogueProc(ScreenSaverConfigureDialog)
 								regStore(szLonSec, lonSec);
 
 								regStore(szNightLights, nightLights);
-
+								regStore("MonitorChoice", monitorChoice);
 								regStore("Altitude", siteAltD);
 
 								regStore("ImageSize", imageSize);
@@ -289,6 +351,7 @@ void GetIniSettings(void)
 		regGet(szLonSec, lonSec);
 		
 		regGet(szNightLights, nightLights);
+		regGet("MonitorChoice", monitorChoice);
 		regGet("Altitude", siteAltd);
 		siteAlt = siteAltd;
 		if (siteAlt <= 10) {
@@ -312,6 +375,7 @@ void GetIniSettings(void)
 		lonSec = 0;
 
 		nightLights = 1;
+		monitorChoice = 3;
 
 		siteAlt = 35775; 
 		imageSize = 0; 
