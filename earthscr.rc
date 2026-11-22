@@ -24,7 +24,7 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 // Dialog
 //
 
-DLG_SCRNSAVECONFIGURE DIALOGEX 34, 32, 200, 266
+DLG_SCRNSAVECONFIGURE DIALOGEX 34, 32, 201, 316
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
 CAPTION "Earth Screen Saver"
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
@@ -47,9 +47,9 @@ BEGIN
     CONTROL         "Show ligh&ts on night side",IDC_CONF_NIGHT_LIGHTS,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,173,89,10
     EDITTEXT        IDC_IMAGE_SIZE,58,197,38,14,ES_AUTOHSCROLL
-    DEFPUSHBUTTON   "OK",IDOK,50,242,40,14,WS_GROUP
-    PUSHBUTTON      "Cancel",IDCANCEL,106,242,40,14
-    GROUPBOX        "View Earth from",IDC_STATIC,6,28,187,159
+    DEFPUSHBUTTON   "OK",IDOK,48,289,40,14,WS_GROUP
+    PUSHBUTTON      "Cancel",IDCANCEL,104,289,40,14
+    GROUPBOX        "View Earth from",IDC_STATIC,7,28,187,159
     LTEXT           "Deg",IDC_STATIC,42,103,14,8
     LTEXT           "Min",IDC_STATIC,82,103,12,8
     LTEXT           "Sec",IDC_STATIC,122,103,13,8
@@ -60,11 +60,15 @@ BEGIN
     GROUPBOX        "Longitude",IDC_STATIC,14,132,171,36
     CTEXT           "Version 4.1 -- November 2026",IDC_STATIC,38,6,120,8
     CTEXT           "by John Walker, Zvone C. ",IDC_STATIC,31,16,134,8
-    CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",IDC_STATIC,10,215,176,22
+    CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",IDC_STATIC,8,262,176,22
     LTEXT           "kilometres",IDC_STATIC,151,71,34,8
     RTEXT           "Image size",IDC_STATIC,11,199,43,8
-    ICON            ID_APP,IDC_STATIC,6,5,20,20,SS_REALSIZEIMAGE
+    ICON            ID_APP,IDC_STATIC,6,5,21,20,SS_REALSIZEIMAGE
     PUSHBUTTON      "Earth Image &Info",IDC_ABOUT_IMAGE,120,196,65,14
+    CONTROL         "First",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON,19,235,30,10
+    CONTROL         "Second",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,74,235,39,10
+    CONTROL         "Both",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,137,235,31,10
+    GROUPBOX        "Monitor",IDC_STATIC,6,222,179,31
 END
 
 DLG_CREDITS DIALOG 0, 0, 186, 175
@@ -146,8 +150,8 @@ GUIDELINES DESIGNINFO
 BEGIN
     DLG_SCRNSAVECONFIGURE, DIALOG
     BEGIN
-        RIGHTMARGIN, 193
-        BOTTOMMARGIN, 253
+        RIGHTMARGIN, 194
+        BOTTOMMARGIN, 303
     END
 
     DLG_CREDITS, DIALOG
@@ -229,7 +233,7 @@ BEGIN
     idsFormats              "%02d%s%02d%s%02d"
     3001                    "%d%s%02d%s%02d %s"
     3003                    "%ld%s%02d%s%02ld"
-    3004                    "%d\xb0"
+    3004                    "%d°"
     3005                    "%d'"
 END
 
