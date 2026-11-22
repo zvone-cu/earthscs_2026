@@ -277,42 +277,71 @@ WindowProc(ScreenSaverProc)
 			set_tm_time(&ct, FALSE);
 			jt = faketime = jtime(&ct);
             GetClientRect(hWnd, &cr);
-            minsize = min(cr.right, cr.bottom);
-			isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
-            minsize = min(cr.right, (cr.bottom - (2 * (tmx.tmHeight + 1))));
-			if (isize > minsize) {
-				isize = minsize;
-			}
-            
-            //	Save time and position to update ticker during calculation
-            
-            tickerLast = cctime;
-        	tickerRect.left = offX;
-        	tickerRect.top = offY - (tmx.tmHeight + 1);
-	        tickerRect.right = tickerRect.left + isize;
-	        tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;					      
-            
-            /* If it's time, randomly reposition the image within the
-               rectangular window.  This prevents burning in the phosphor by
-               the constant parts of the map. */ 
-            
-            if ((cctime - rptime) > (RepositionTime * 60L)) {
-            	offX = (int) (((cr.right - isize) * ((long) rand())) / RAND_MAX);
-            	offY = (int) ((((cr.bottom - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
-				offY = max(offY, tmx.tmHeight + 1);
-            	
-            	/* Sigh.  If this is the first time, we must set the ticker
-            	   location to the window where we're going to paint the initial
-            	   sky map. */
-            	   
-            	if (rptime == 0) {
-		        	tickerRect.left = offX;
-		        	tickerRect.top = offY - (tmx.tmHeight + 1);
-			        tickerRect.right = tickerRect.left + isize;
-			        tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;					      
-		        }
-            	rptime = cctime;
-            	repositioned = TRUE;
+            {
+                MONITOR_DATA mdata;
+                int mcount = GetMonitors(&mdata);
+                RECT targetRect;
+                if (monitorChoice == 1 && mcount >= 2) {
+                    POINT ptTopLeft = { mdata.rc[0].left, mdata.rc[0].top };
+                    POINT ptBottomRight = { mdata.rc[0].right, mdata.rc[0].bottom };
+                    ScreenToClient(hWnd, &ptTopLeft);
+                    ScreenToClient(hWnd, &ptBottomRight);
+                    targetRect.left = ptTopLeft.x;
+                    targetRect.top = ptTopLeft.y;
+                    targetRect.right = ptBottomRight.x;
+                    targetRect.bottom = ptBottomRight.y;
+                } else if (monitorChoice == 2 && mcount >= 2) {
+                    int idx = (mcount > 1) ? 1 : 0;
+                    POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
+                    POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
+                    ScreenToClient(hWnd, &ptTopLeft);
+                    ScreenToClient(hWnd, &ptBottomRight);
+                    targetRect.left = ptTopLeft.x;
+                    targetRect.top = ptTopLeft.y;
+                    targetRect.right = ptBottomRight.x;
+                    targetRect.bottom = ptBottomRight.y;
+                } else {
+                    targetRect = cr;
+                }
+                int width = targetRect.right - targetRect.left;
+                int height = targetRect.bottom - targetRect.top;
+                minsize = min(width, height);
+                isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
+                minsize = min(width, (height - (2 * (tmx.tmHeight + 1))));
+                if (isize > minsize) {
+                    isize = minsize;
+                }
+                
+                //	Save time and position to update ticker during calculation
+                
+                tickerLast = cctime;
+                tickerRect.left = offX;
+                tickerRect.top = offY - (tmx.tmHeight + 1);
+                tickerRect.right = tickerRect.left + isize;
+                tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;					      
+                
+                /* If it's time, randomly reposition the image within the
+                   rectangular window.  This prevents burning in the phosphor by
+                   the constant parts of the map. */ 
+                
+                if ((cctime - rptime) > (RepositionTime * 60L)) {
+                    offX = targetRect.left + (int) (((width - isize) * ((long) rand())) / RAND_MAX);
+                    offY = targetRect.top + (int) ((((height - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+                    offY = max(offY, targetRect.top + tmx.tmHeight + 1);
+                    
+                    /* Sigh.  If this is the first time, we must set the ticker
+                       location to the window where we're going to paint the initial
+                       sky map. */
+                       
+                    if (rptime == 0) {
+                        tickerRect.left = offX;
+                        tickerRect.top = offY - (tmx.tmHeight + 1);
+                        tickerRect.right = tickerRect.left + isize;
+                        tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;					      
+                    }
+                    rptime = cctime;
+                    repositioned = TRUE;
+                }
             }
             cr.right = cr.bottom = isize;		// Now restrict to actual draw window
 
