@@ -181,6 +181,15 @@ extern void GetIniSettings(void);
 extern int latSgn, latDeg, latMin, latSec,
 		   lonSgn, lonDeg, lonMin, lonSec;
 extern BOOL nightLights;
+extern int monitorChoice;
+
+typedef struct {
+    RECT rc[10];
+    int count;
+} MONITOR_DATA;
+
+extern int GetMonitors(MONITOR_DATA* data);
+extern BOOL fChildPreview;
 
 //	From VIEWFROM.C
 

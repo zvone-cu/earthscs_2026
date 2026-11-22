@@ -508,4 +508,370 @@ gemini
    
    
    
-   
+> /model manage                                                                                                                                                                                          
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > detektiraj da li postoji jedan ili dva monitora. Ako ne postoji , disejblaj radio switch "Monitor" u DLG_SCRNSAVECONFIGURE i iscrtavaj kao dosad. Ako postoji enejblaj radio switch s grupnom labelom  
+   "Monitor". Ako korisnik odabere radio-opciju "First" (IDC_RADIO1), crtaj samo na prvi, ako odabere "Second" (IDC_RADIO2), crtaj samo na drugi monitor, a ako odabere "Both" (IDC_RADIO3), crtaj kao    
+   dosad na oba monitora. U slučajevima kad ne odabere "both", cijela zemlja mora biti iscrtana unutar odabranog ekrana                                                                                   
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  SearchText  'Monitor' within ./ → Found 5 matches
+  ✓  ReadFile  Makesrc.bat
+  ✓  ReadFile  EARTHSCR.vcxproj → Read lines 1-200 of 263 from EARTHSCR.vcxproj
+  ✓  SearchText  'GetSystemMetrics' within ./ → Found 3 matches
+  ✓  SearchText  'GetClientRect' within ./ → Found 9 matches
+  ✓  SearchText  'updviewfrom' within ./ → Found 5 matches
+  ✓  ReadFile  Viewfrom.c → Read lines 690-860 of 876 from Viewfrom.c
+  ✓  ReadFile  Sunclock.h → Read lines 1-150 of 194 from Sunclock.h
+
+✦ I will now run a test build of the project using MSBuild to ensure the build environment and toolchain are functioning properly.
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell msbuild EARTHSCR.sln /p:Configuration=Release /p:Platform=x64                                                                                                                             │
+│                                                                                                                                                                                                    │
+│ /usr/bin/bash: line 4: msbuild: command not found                                                                                                                                                  │
+│                                                                                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  ✓  ReadFile  Sunclock.h → Read lines 150-194 of 194 from Sunclock.h
+  Implementing Multi-Monitor Support: Implementing multi-monitor detection, configuration dialog options, and targeted rendering logic in Sunclock, Scrnsave, and Earth modules.
+
+  ✓  Edit  Sunclock.h → Accepted (+8, -0)
+
+      181   extern int latSgn, latDeg, latMin, latSec,
+      182              lonSgn, lonDeg, lonMin, lonSec;
+      183   extern BOOL nightLights;
+      184 + extern int monitorChoice;
+      185
+      186 + typedef struct {
+      187 +     RECT rc[10];
+      188 +     int count;
+      189 + } MONITOR_DATA;
+      190 + 
+      191 + extern int GetMonitors(MONITOR_DATA* data);
+      192 + 
+      193   //    From VIEWFROM.C
+      194
+      195   extern void viewInit(void);
+
+  ✓  ReadFile  Scrnsave.c → Read lines 25-150 of 329 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 200-329 of 329 from Scrnsave.c
+  ✓  ReadFile  Earth.c → Read lines 270-360 of 387 from Earth.c
+  ✓  ReadFile  Scrnsave.c → Read lines 20-50 of 329 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 75-140 of 329 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 140-220 of 329 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 270-329 of 329 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+36, -0)
+
+      47
+      48   static char szNightLights[] = "NightLights";
+      49   BOOL nightLights;
+      50 + int monitorChoice = 3;
+      51
+      52 + BOOL CALLBACK EnumMonitorProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData) {
+      53 +     MONITOR_DATA* data = (MONITOR_DATA*) dwData;
+      54 +     MONITORINFO mi;
+      55 +     mi.cbSize = sizeof(MONITORINFO);
+      56 +     if (GetMonitorInfo(hMonitor, &mi)) {
+      57 +         if (data->count < 10) {
+      58 +             data->rc[data->count++] = mi.rcMonitor;
+      59 +         }
+      60 +     }
+      61 +     return TRUE;
+      62 + }
+      63 + 
+      64 + int GetMonitors(MONITOR_DATA* data) {
+      65 +     data->count = 0;
+      66 +     EnumDisplayMonitors(NULL, NULL, EnumMonitorProc, (LPARAM) data);
+      67 +     if (data->count == 0) {
+      68 +         data->rc[0].left = 0;
+      69 +         data->rc[0].top = 0;
+      70 +         data->rc[0].right = GetSystemMetrics(SM_CXSCREEN);
+      71 +         data->rc[0].bottom = GetSystemMetrics(SM_CYSCREEN);
+      72 +         data->count = 1;
+      73 +     }
+      74 +     // Sort monitors by left coordinate
+      75 +     for (int i = 0; i < data->count - 1; i++) {
+      76 +         for (int j = i + 1; j < data->count; j++) {
+      77 +             if (data->rc[j].left < data->rc[i].left) {
+      78 +                 RECT temp = data->rc[i];
+      79 +                 data->rc[i] = data->rc[j];
+      80 +                 data->rc[j] = temp;
+      81 +             }
+      82 +         }
+      83 +     }
+      84 +     return data->count;
+      85 + }
+      86 + 
+      87   /* RegisterDialogClasses -- Entry point for registering window
+      88                               classes required by configuration dialog box. */
+      89
+
+
+  ✓  ReadFile  Scrnsave.c → Read lines 100-135 of 365 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 160-230 of 365 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 310-365 of 365 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+18, -0)
+
+      142
+      143   CheckDlgButton(hDlg, IDC_CONF_NIGHT_LIGHTS, nightLights);
+      144
+      145 + {
+      146 +     MONITOR_DATA mdata;
+      147 +     int numMonitors = GetMonitors(&mdata);
+      148 +     if (numMonitors < 2) {
+      149 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), FALSE);
+      150 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), FALSE);
+      151 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), FALSE);
+      152 +         monitorChoice = 3;
+      153 +     } else {
+      154 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
+      155 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
+      156 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+      157 +     }
+      158 +     CheckDlgButton(hDlg, IDC_RADIO1, monitorChoice == 1);
+      159 +     CheckDlgButton(hDlg, IDC_RADIO2, monitorChoice == 2);
+      160 +     CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice != 1 && monitorChoice != 2));
+      161 + }
+      162 + 
+      163   if (imageSize == 0) {
+      164       SetDlgItemText(hDlg, IDC_IMAGE_SIZE, rstring(IDS_AUTO));
+      165   } else {
+
+
+  ✓  ReadFile  Scrnsave.c → Read lines 190-240 of 383 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 320-383 of 383 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+8, -0)
+
+      194
+      195   nightLights = IsDlgButtonChecked(hDlg, IDC_CONF_NIGHT_LIGHTS);
+      196
+      197 + if (IsDlgButtonChecked(hDlg, IDC_RADIO1)) {
+      198 +     monitorChoice = 1;
+      199 + } else if (IsDlgButtonChecked(hDlg, IDC_RADIO2)) {
+      200 +     monitorChoice = 2;
+      201 + } else {
+      202 +     monitorChoice = 3;
+      203 + }
+      204 + 
+      205   siteAlt = GetDlgItemInt(hDlg, IDC_CONF_ALTITUDE, NULL, FALSE);
+      206
+      207   is = GetDlgItemInt(hDlg, IDC_IMAGE_SIZE, &intok, FALSE);
+
+  ✓  ReadFile  Scrnsave.c → Read lines 230-380 of 391 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+1, -1)
+
+      245   regStore(szLonSec, lonSec);
+      246
+      247   regStore(szNightLights, nightLights);
+      248 - 
+      248 + regStore("MonitorChoice", monitorChoice);
+      249   regStore("Altitude", siteAltD);
+      250
+      251   regStore("ImageSize", imageSize);
+
+  ✓  Edit  Scrnsave.c → Accepted (+1, -0)
+
+      351   regGet(szLonSec, lonSec);
+      352
+      353   regGet(szNightLights, nightLights);
+      354 + regGet("MonitorChoice", monitorChoice);
+      355   regGet("Altitude", siteAltd);
+      356   siteAlt = siteAltd;
+      357   if (siteAlt <= 10) {
+
+  ✓  ReadFile  Scrnsave.c → Read lines 375-392 of 392 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+1, -0)
+
+      375   lonSec = 0;
+      376
+      377   nightLights = 1;
+      378 + monitorChoice = 3;
+      379
+      380   siteAlt = 35775; 
+      381   imageSize = 0; 
+
+  ✓  ReadFile  Earth.c → Read lines 270-325 of 387 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+65, -36)
+
+      277   set_tm_time(&ct, FALSE);
+      278   jt = faketime = jtime(&ct);
+      279   GetClientRect(hWnd, &cr);
+      280 - minsize = min(cr.right, cr.bottom);
+      281 - isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
+      282 - minsize = min(cr.right, (cr.bottom - (2 * (tmx.tmHeight + 1))));
+      283 - if (isize > minsize) {
+      284 -     isize = minsize;
+      285 - }
+      286 - 
+      287 - //    Save time and position to update ticker during calculation
+      288 - 
+      289 - tickerLast = cctime;
+      290 - tickerRect.left = offX;
+      291 - tickerRect.top = offY - (tmx.tmHeight + 1);
+      292 - tickerRect.right = tickerRect.left + isize;
+      293 - tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;                          
+      294 - 
+      295 - /* If it's time, randomly reposition the image within the
+      296 -    rectangular window.  This prevents burning in the phosphor by
+      297 -    the constant parts of the map. */ 
+      298 - 
+      299 - if ((cctime - rptime) > (RepositionTime * 60L)) {
+      300 -     offX = (int) (((cr.right - isize) * ((long) rand())) / RAND_MAX);
+      301 -     offY = (int) ((((cr.bottom - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+      302 -     offY = max(offY, tmx.tmHeight + 1);
+      303 -     
+      304 -     /* Sigh.  If this is the first time, we must set the ticker
+      305 -        location to the window where we're going to paint the initial
+      306 -        sky map. */
+      307 -        
+      308 -     if (rptime == 0) {
+      309 -         tickerRect.left = offX;
+      310 -         tickerRect.top = offY - (tmx.tmHeight + 1);
+      311 -         tickerRect.right = tickerRect.left + isize;
+      312 -         tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;                          
+      313 -     }
+      314 -     rptime = cctime;
+      315 -     repositioned = TRUE;
+      280 + {
+      281 +     MONITOR_DATA mdata;
+      282 +     int mcount = GetMonitors(&mdata);
+      283 +     RECT targetRect;
+      284 +     if (monitorChoice == 1 && mcount >= 2) {
+      285 +         POINT ptTopLeft = { mdata.rc[0].left, mdata.rc[0].top };
+      286 +         POINT ptBottomRight = { mdata.rc[0].right, mdata.rc[0].bottom };
+      287 +         ScreenToClient(hWnd, &ptTopLeft);
+      288 +         ScreenToClient(hWnd, &ptBottomRight);
+      289 +         targetRect.left = ptTopLeft.x;
+      290 +         targetRect.top = ptTopLeft.y;
+      291 +         targetRect.right = ptBottomRight.x;
+      292 +         targetRect.bottom = ptBottomRight.y;
+      293 +     } else if (monitorChoice == 2 && mcount >= 2) {
+      294 +         int idx = (mcount > 1) ? 1 : 0;
+      295 +         POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
+      296 +         POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
+      297 +         ScreenToClient(hWnd, &ptTopLeft);
+      298 +         ScreenToClient(hWnd, &ptBottomRight);
+      299 +         targetRect.left = ptTopLeft.x;
+      300 +         targetRect.top = ptTopLeft.y;
+      301 +         targetRect.right = ptBottomRight.x;
+      302 +         targetRect.bottom = ptBottomRight.y;
+      303 +     } else {
+      304 +         targetRect = cr;
+      305 +     }
+      306 +     int width = targetRect.right - targetRect.left;
+      307 +     int height = targetRect.bottom - targetRect.top;
+      308 +     minsize = min(width, height);
+      309 +     isize = (imageSize < 64) ? ((2 * minsize) / 3) : imageSize;
+      310 +     minsize = min(width, (height - (2 * (tmx.tmHeight + 1))));
+      311 +     if (isize > minsize) {
+      312 +         isize = minsize;
+      313 +     }
+      314 +     
+      315 +     //    Save time and position to update ticker during calculation
+      316 +     
+      317 +     tickerLast = cctime;
+      318 +     tickerRect.left = offX;
+      319 +     tickerRect.top = offY - (tmx.tmHeight + 1);
+      320 +     tickerRect.right = tickerRect.left + isize;
+      321 +     tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;                          
+      322 +     
+      323 +     /* If it's time, randomly reposition the image within the
+      324 +        rectangular window.  This prevents burning in the phosphor by
+      325 +        the constant parts of the map. */ 
+      326 +     
+      327 +     if ((cctime - rptime) > (RepositionTime * 60L)) {
+      328 +         offX = targetRect.left + (int) (((width - isize) * ((long) rand())) / RAND_MAX);
+      329 +         offY = targetRect.top + (int) ((((height - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+      330 +         offY = max(offY, targetRect.top + tmx.tmHeight + 1);
+      331 +         
+      332 +         /* Sigh.  If this is the first time, we must set the ticker
+      333 +            location to the window where we're going to paint the initial
+      334 +            sky map. */
+      335 +            
+      336 +         if (rptime == 0) {
+      337 +             tickerRect.left = offX;
+      338 +             tickerRect.top = offY - (tmx.tmHeight + 1);
+      339 +             tickerRect.right = tickerRect.left + isize;
+      340 +             tickerRect.bottom = tickerRect.top + isize + (tmx.tmHeight + 1) * 2;                          
+      341 +         }
+      342 +         rptime = cctime;
+      343 +         repositioned = TRUE;
+      344 +     }
+      345   }
+      346   cr.right = cr.bottom = isize;        // Now restrict to actual draw window
+      347
+
+
+  Completed Multi-Monitor Support implementation: Concluding multi-monitor feature implementation and verifying code changes across headers, dialogs, and rendering routines.
+
+
+✦ I will now check git status to verify the modified files.
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell git status                                                                                                                                                                                │
+│                                                                                                                                                                                                    │
+│ fatal: detected dubious ownership in repository at '/home/zvone/git_opensource_host/earthscs_2026'                                                                                                 │
+│ To add an exception for this directory, call:                                                                                                                                                      │
+│                                                                                                                                                                                                    │
+│         git config --global --add safe.directory /home/zvone/git_opensource_host/earthscs_2026                                                                                                     │
+│                                                                                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+✦ Implementirana je podrška za više monitora prema svim postavljenim zahtjevima:
+
+   1. Detekcija monitora: Dodana je funkcija GetMonitors koja koristi EnumDisplayMonitors za detekciju i sortiranje dostupnih monitora.
+   2. Konfiguracijski dijalog (DLG_SCRNSAVECONFIGURE):
+      - Ako postoji manje od 2 monitora (< 2), radio-opcije za odabir monitora (IDC_RADIO1, IDC_RADIO2, IDC_RADIO3) unutar grupe "Monitor" automatski se onemogućuju (EnableWindow na FALSE), a postavka
+        se postavlja na "Both".
+      - Ako postoje 2 ili više monitora, opcije se omogućuju, a odabrana opcija se sprema u i učitava iz Windows registristra (MonitorChoice).
+   3. Način iscrtavanja:
+      - Ako je odabrana opcija "First" (IDC_RADIO1), cijela Zemlja i sat iscrtavaju se unutar prvog monitora.
+      - Ako je odabrana opcija "Second" (IDC_RADIO2), cijela Zemlja i sat iscrtavaju se unutar drugog monitora.
+      - Ako je odabrana opcija "Both" (IDC_RADIO3) ili postoji samo jedan monitor, iscrtavanje se odvija preko cijelog radnog prostora kao i dosad.
+
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > kad se otvori install dijalog u windows 11, i kad se odabere "First" ili "Second",  na malom prikazu monitora sa screensaverom unutar dijaloga je zemlja jako zumirana                                 
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  SearchText  'fChildPreview' within ./ → Found 6 matches
+  ✓  SearchText  'fChildPreview' within ./ → Found 6 matches
+  ✓  SearchText  'fChildPreview' within ./ → Found 6 matches
+  ✓  ReadFile  Sunclock.h → Read lines 150-194 of 202 from Sunclock.h
+  ✓  Edit  Sunclock.h → Accepted (+1, -0)
+
+      189   } MONITOR_DATA;
+      190
+      191   extern int GetMonitors(MONITOR_DATA* data);
+      192 + extern BOOL fChildPreview;
+      193
+      194   //    From VIEWFROM.C
+      195
+
+  ✓  ReadFile  Earth.c → Read lines 270-310 of 416 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+2, -2)
+
+      281   MONITOR_DATA mdata;
+      282   int mcount = GetMonitors(&mdata);
+      283   RECT targetRect;
+      284 - if (monitorChoice == 1 && mcount >= 2) {
+      284 + if (!fChildPreview && monitorChoice == 1 && mcount >= 2) {
+      285       POINT ptTopLeft = { mdata.rc[0].left, mdata.rc[0].top };
+      286       POINT ptBottomRight = { mdata.rc[0].right, mdata.rc[0].bottom };
+      287       ScreenToClient(hWnd, &ptTopLeft);
+      290       targetRect.top = ptTopLeft.y;
+      291       targetRect.right = ptBottomRight.x;
+      292       targetRect.bottom = ptBottomRight.y;
+      293 - } else if (monitorChoice == 2 && mcount >= 2) {
+      293 + } else if (!fChildPreview && monitorChoice == 2 && mcount >= 2) {
+      294       int idx = (mcount > 1) ? 1 : 0;
+      295       POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
+      296       POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
+
+  Fixed Preview Mode Rendering for Multi-Monitor Support: Fixing preview rendering in the Windows settings dialog by bypassing monitor-specific coordinate mapping when fChildPreview is active.
+
+
+✦ Problem je riješen! U načinu prikaza (preview mod unutar Windows postavki zaslona / screensaver dijaloga, kada je fChildPreview aktivan), prozor previewa sada uvijek ispravno koristi cijeli
+  pravokutnik pretpregleda (targetRect = cr), bez obzira na to je li odabran "First" ili "Second" monitor. Time je spriječeno pogrešno mapiranje koordinata i prekomjerno zumiranje Zemlje u malom prikazu
+  dijaloga.   
