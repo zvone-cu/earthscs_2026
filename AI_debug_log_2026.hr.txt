@@ -875,3 +875,109 @@ gemini
 ✦ Problem je riješen! U načinu prikaza (preview mod unutar Windows postavki zaslona / screensaver dijaloga, kada je fChildPreview aktivan), prozor previewa sada uvijek ispravno koristi cijeli
   pravokutnik pretpregleda (targetRect = cr), bez obzira na to je li odabran "First" ili "Second" monitor. Time je spriječeno pogrešno mapiranje koordinata i prekomjerno zumiranje Zemlje u malom prikazu
   dijaloga.   
+  
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  > u DLG_SCRNSAVECONFIGURE dodan je u grupu za odabir ekrana radio button IDC_RADIO4. U slučaju kad se detektira više od 2 ekrana, enejblaj ga, ako postoje samo 2 ekrana, neka bude disejblan, a ako je  
+   samo jedan ekran, neka sve radi kao i dosad                                                                                                                                                            
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  ✓  SearchText  'IDC_RADIO4' within ./ → Found 2 matches
+  Implementing Third Monitor Option (IDC_RADIO4): 
+  Adding support for IDC_RADIO4 (Third monitor) when more than 2 monitors are detected, disabling it for 2 monitors, and disabling all monitor options for 1 monitor.
+
+  ✓  ReadFile  Scrnsave.c → Read lines 120-170 of 393 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 170-220 of 393 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+12, -1)
+
+      149           EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), FALSE);
+      150           EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), FALSE);
+      151           EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), FALSE);
+      152 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), FALSE);
+      153           monitorChoice = 3;
+      154 +     } else if (numMonitors == 2) {
+      155 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
+      156 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
+      157 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+      158 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), FALSE);
+      159 +         if (monitorChoice == 4) {
+      160 +             monitorChoice = 3;
+      161 +         }
+      162       } else {
+      163           EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
+      164           EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
+      165           EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+      166 +         EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), TRUE);
+      167       }
+      168       CheckDlgButton(hDlg, IDC_RADIO1, monitorChoice == 1);
+      169       CheckDlgButton(hDlg, IDC_RADIO2, monitorChoice == 2);
+      160 -     CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice != 1 && monitorChoice != 2));
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      170 +     CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice < 1 || monitorChoice > 4));
+      171 +     CheckDlgButton(hDlg, IDC_RADIO4, monitorChoice == 4);
+      172   }
+      173
+      174   if (imageSize == 0) {
+
+  ✓  ReadFile  Scrnsave.c → Read lines 205-235 of 404 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+2, -0)
+
+      209       monitorChoice = 1;
+      210   } else if (IsDlgButtonChecked(hDlg, IDC_RADIO2)) {
+      211       monitorChoice = 2;
+      212 + } else if (IsDlgButtonChecked(hDlg, IDC_RADIO4)) {
+      213 +     monitorChoice = 4;
+      214   } else {
+      215       monitorChoice = 3;
+      216   }
+
+  ✓  ReadFile  Earth.c → Read lines 270-325 of 416 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+12, -2)
+
+      281   MONITOR_DATA mdata;
+      282   int mcount = GetMonitors(&mdata);
+      283   RECT targetRect;
+      284 - if (!fChildPreview && monitorChoice == 1 && mcount >= 2) {
+      284 + if (!fChildPreview && monitorChoice == 1 && mcount >= 1) {
+      285       POINT ptTopLeft = { mdata.rc[0].left, mdata.rc[0].top };
+      286       POINT ptBottomRight = { mdata.rc[0].right, mdata.rc[0].bottom };
+      287       ScreenToClient(hWnd, &ptTopLeft);
+      291       targetRect.right = ptBottomRight.x;
+      292       targetRect.bottom = ptBottomRight.y;
+      293   } else if (!fChildPreview && monitorChoice == 2 && mcount >= 2) {
+      294 -     int idx = (mcount > 1) ? 1 : 0;
+      294 +     int idx = 1;
+      295       POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
+      296       POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
+      297       ScreenToClient(hWnd, &ptTopLeft);
+      300       targetRect.top = ptTopLeft.y;
+      301       targetRect.right = ptBottomRight.x;
+      302       targetRect.bottom = ptBottomRight.y;
+      303 + } else if (!fChildPreview && monitorChoice == 4 && mcount >= 3) {
+      304 +     int idx = 2;
+      305 +     POINT ptTopLeft = { mdata.rc[idx].left, mdata.rc[idx].top };
+      306 +     POINT ptBottomRight = { mdata.rc[idx].right, mdata.rc[idx].bottom };
+      307 +     ScreenToClient(hWnd, &ptTopLeft);
+      308 +     ScreenToClient(hWnd, &ptBottomRight);
+      309 +     targetRect.left = ptTopLeft.x;
+      310 +     targetRect.top = ptTopLeft.y;
+      311 +     targetRect.right = ptBottomRight.x;
+      312 +     targetRect.bottom = ptBottomRight.y;
+      313   } else {
+      314       targetRect = cr;
+      315   }
+
+  Completed Third Monitor Option (IDC_RADIO4) Implementation: Finalizing IDC_RADIO4 (Third monitor) feature implementation across configuration dialog and rendering.
+
+
+✦ Dodana je podrška za IDC_RADIO4 ("Third"):
+
+   1. Konfiguracijski dijalog (DLG_SCRNSAVECONFIGURE):
+      - Više od 2 ekrana (> 2): Omogućene su sve opcije, uključujući IDC_RADIO4 ("Third").
+      - Točno 2 ekrana (== 2): IDC_RADIO4 ("Third") je onemogućen (EnableWindow(..., FALSE)), dok su ostale opcije omogućene. Ako je prethodno bio odabran "Third", postavka se automatski vraća na
+        "All/Both".
+      - Samo 1 ekran (<= 1): Sve opcije za odabir monitora su onemogućene, a ponašanje je identično kao i dosad.
+   2. Iscrtavanje (Earth.c):
+      - Kada je odabran IDC_RADIO4 ("Third") i detektirano barem 3 ekrana (mcount >= 3), Zemlja i sat se iscrtavaju isključivo unutar trećeg monitora (mdata.rc[2]), u potpunosti unutar odabranog ekrana.
+
+
+           

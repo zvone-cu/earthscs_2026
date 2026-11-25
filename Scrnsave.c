@@ -149,15 +149,26 @@ DialogueProc(ScreenSaverConfigureDialog)
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), FALSE);
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), FALSE);
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), FALSE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), FALSE);
 					monitorChoice = 3;
+				} else if (numMonitors == 2) {
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), FALSE);
+					if (monitorChoice == 4) {
+						monitorChoice = 3;
+					}
 				} else {
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO1), TRUE);
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO2), TRUE);
 					EnableWindow(GetDlgItem(hDlg, IDC_RADIO3), TRUE);
+					EnableWindow(GetDlgItem(hDlg, IDC_RADIO4), TRUE);
 				}
 				CheckDlgButton(hDlg, IDC_RADIO1, monitorChoice == 1);
 				CheckDlgButton(hDlg, IDC_RADIO2, monitorChoice == 2);
-				CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice != 1 && monitorChoice != 2));
+				CheckDlgButton(hDlg, IDC_RADIO3, monitorChoice == 3 || (monitorChoice < 1 || monitorChoice > 4));
+				CheckDlgButton(hDlg, IDC_RADIO4, monitorChoice == 4);
 			}
 
 			if (imageSize == 0) {
@@ -198,6 +209,8 @@ DialogueProc(ScreenSaverConfigureDialog)
 						monitorChoice = 1;
 					} else if (IsDlgButtonChecked(hDlg, IDC_RADIO2)) {
 						monitorChoice = 2;
+					} else if (IsDlgButtonChecked(hDlg, IDC_RADIO4)) {
+						monitorChoice = 4;
 					} else {
 						monitorChoice = 3;
 					}
