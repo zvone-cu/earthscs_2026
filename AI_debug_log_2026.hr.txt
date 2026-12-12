@@ -980,4 +980,234 @@ gemini
       - Kada je odabran IDC_RADIO4 ("Third") i detektirano barem 3 ekrana (mcount >= 3), Zemlja i sat se iscrtavaju isključivo unutar trećeg monitora (mdata.rc[2]), u potpunosti unutar odabranog ekrana.
 
 
-           
+
+v4.5:           
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > Combo box IDC_COMBO1 i IDC_COMBO2 u config dijalogu screensavera ne prikazuju redove iako imaju definirano Data polje kao "1;2;5;10;" i "5;10;20;30;60"                                                
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Investigating Combo Box Issue: Investigate why IDC_COMBO1 and IDC_COMBO2 combo boxes in the config dialog do not display items.
+
+  ✓  SearchText  'IDC_COMBO1' within ./ → Found 6 matches
+  ✓  SearchText  'IDC_COMBO2' within ./ → Found 6 matches
+  ✓  ReadFile  earthscr.rc → Read lines 50-220 of 378 from earthscr.rc
+  ✓  SearchText  'COMBO' within ./ → Found 12 matches
+  ✓  SearchText  'WM_INITDIALOG' within ./ → Found 1 match
+  ✓  ReadFile  Scrnsave.c → Read lines 170-250 of 406 from Scrnsave.c
+  ✓  SearchText  'COMBO1|COMBO2' within ./ → Found 12 matches
+  ✓  SearchText  'recalc|reposition|time|interval|Delay|Timer' within ./ → Found 100 matches (limited)
+  ✓  SearchText  'RegQueryValueEx|RegOpenKeyEx|GetIni|SetIni' within ./ → Found 11 matches
+  ✓  ReadFile  Scrnsave.c → Read lines 290-406 of 406 from Scrnsave.c
+  ✓  SearchText  'CB_ADD|SendMessage|SendDlgItemMessage' within ./ → No matches found
+  ✓  SearchText  'RepositionTime|RecalcTime|reposition|recalc' within ./ → Found 31 matches
+  ✓  ReadFile  Sunclock.h → Read lines 80-120 of 203 from Sunclock.h
+  ✓  SearchText  'PROJINT|recalc|Recalc|reposition|Reposition' within ./ → Found 33 matches
+  ✓  SearchText  'monitorChoice|imageSize|siteAlt' within ./ → Found 91 matches
+  ✓  SearchText  'COMBO|IDC_COMBO' within ./ → Found 12 matches
+  ✓  SearchText  'config|dijalog|combo|kombin|polje' within AI_debug_log_2026.hr.txt → Found 30 matches
+  ✓  SearchText  'PROJINT' within Viewfrom.c → Found 3 matches
+  ✓  SearchText  'RepositionTime|PROJINT' within ./ → Found 11 matches
+  ✓  ReadFile  Sunclock.h → Read lines 120-190 of 203 from Sunclock.h
+  ✓  ReadFile  Sunclock.h → Read lines 90-105 of 203 from Sunclock.h
+  ✓  ReadFile  Sunclock.h → Read lines 130-160 of 203 from Sunclock.h
+  ✓  Edit  Sunclock.h → Accepted (+2, -0)
+
+      138   extern char *tzName[2];            // Time zone names
+      139   extern int viewfrom;            // Selected view
+      140   extern int imageSize;            // Image size
+      141 + extern int recalcTime;          // Recalculation time in minutes
+      142 + extern int repositionTime;      // Reposition time in minutes
+      143
+      144   #define WindowProc(x) LRESULT CALLBACK x(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
+      145
+
+  ✓  ReadFile  Sunclock.h → Read lines 90-105 of 205 from Sunclock.h
+  ✓  Edit  Sunclock.h → Accepted (+0, -2)
+
+       95   #define dtr(x) ((x) * (PI / 180.0))                       /* Degree->Radian */
+       96   #define rtd(x) ((x) / (PI / 180.0))                       /* Radian->Degree */
+       97
+       98 - #define RepositionTime    10        // Reposition image every RepositionTime minutes
+       99 - 
+       98   //  Determine number of elements in an array
+       99
+      100   #define ELEMENTS(array) (sizeof(array)/sizeof((array)[0]))
+
+
+  ✓  ReadFile  Scrnsave.c → Read lines 35-60 of 406 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 165-275 of 406 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 340-406 of 406 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 45-55 of 406 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+2, -0)
+
+      48   static char szNightLights[] = "NightLights";
+      49   BOOL nightLights;
+      50   int monitorChoice = 3;
+      51 + int recalcTime = 2;
+      52 + int repositionTime = 10;
+      53
+      54   BOOL CALLBACK EnumMonitorProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData) {
+      55       MONITOR_DATA* data = (MONITOR_DATA*) dwData;
+
+
+  ✓  ReadFile  Scrnsave.c → Read lines 170-275 of 408 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 355-408 of 408 from Scrnsave.c
+  ✓  ReadFile  Viewfrom.c → Read lines 770-790 of 876 from Viewfrom.c
+  ✓  ReadFile  Earth.c → Read lines 330-350 of 426 from Earth.c
+  ✓  ReadFile  Scrnsave.c → Read lines 170-190 of 408 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 110-125 of 408 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+33, -6)
+
+      117   {
+      118       static HWND hIDOK;
+      119       BOOL intok;
+      120 -     int is;
+      120 +     int is, rt, rept;
+      121
+      122       switch (message) {
+      123           case WM_INITDIALOG:
+      124               GetIniEntries();
+      125               GetIniSettings();
+      126
+      127 -             CheckDlgButton(hDlg, IDC_VF_SUN, viewfrom == DAYVIEW); 
+      128 -             CheckDlgButton(hDlg, IDC_VF_MOON, viewfrom == MOONVIEW); 
+      129 -             CheckDlgButton(hDlg, IDC_VF_NIGHT, viewfrom == NIGHTVIEW); 
+      130 -             CheckDlgButton(hDlg, IDC_VF_LATLON, viewfrom == OBSLOCVIEW); 
+      127 +             CheckDlgButton(hDlg, IDC_VF_SUN, viewfrom == DAYVIEW);
+      128 +             CheckDlgButton(hDlg, IDC_VF_MOON, viewfrom == MOONVIEW);
+      129 +             CheckDlgButton(hDlg, IDC_VF_NIGHT, viewfrom == NIGHTVIEW);
+      130 +             CheckDlgButton(hDlg, IDC_VF_LATLON, viewfrom == OBSLOCVIEW);
+      131               SetDlgItemInt(hDlg, IDC_CONF_ALTITUDE, (DWORD) siteAlt, FALSE);
+      132
+      133               SetDlgItemInt(hDlg, IDC_CONF_LATDEG, abs(latDeg), FALSE);
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      179                   SetDlgItemInt(hDlg, IDC_IMAGE_SIZE, imageSize, FALSE);
+      180               }
+      181
+      182 +             {
+      183 +                 HWND hCombo1 = GetDlgItem(hDlg, IDC_COMBO1);
+      184 +                 HWND hCombo2 = GetDlgItem(hDlg, IDC_COMBO2);
+      185 + 
+      186 +                 SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "1");
+      187 +                 SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "2");
+      188 +                 SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "5");
+      189 +                 SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "10");
+      190 +                 SetDlgItemInt(hDlg, IDC_COMBO1, recalcTime, FALSE);
+      191 + 
+      192 +                 SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "5");
+      193 +                 SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "10");
+      194 +                 SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "20");
+      195 +                 SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "30");
+      196 +                 SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "60");
+      197 +                 SetDlgItemInt(hDlg, IDC_COMBO2, repositionTime, FALSE);
+      198 +             }
+      199 + 
+      200               hIDOK = GetDlgItem(hDlg, IDOK);
+      201               return TRUE;
+      202
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      217                       latMin = GetDlgItemInt(hDlg, IDC_CONF_LATMIN, NULL, FALSE);
+      218                       latSec = GetDlgItemInt(hDlg, IDC_CONF_LATSEC, NULL, FALSE);
+      219                       latSgn = IsDlgButtonChecked(hDlg, IDC_CONF_LAT_SOUTH);
+      202 -                     
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      220 + 
+      221                       lonDeg = GetDlgItemInt(hDlg, IDC_CONF_LONGDEG, NULL, FALSE);
+      222                       lonMin = GetDlgItemInt(hDlg, IDC_CONF_LONGMIN, NULL, FALSE);
+      223                       lonSec = GetDlgItemInt(hDlg, IDC_CONF_LONGSEC, NULL, FALSE);
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      243                       } else {
+      244                           imageSize = 0;
+      245                       }
+      246 + 
+      247 +                     rt = GetDlgItemInt(hDlg, IDC_COMBO1, &intok, FALSE);
+      248 +                     if (intok && rt > 0) {
+      249 +                         recalcTime = rt;
+      250 +                     }
+      251 +                     rept = GetDlgItemInt(hDlg, IDC_COMBO2, &intok, FALSE);
+      252 +                     if (intok && rept > 0) {
+      253 +                         repositionTime = rept;
+      254 +                     }
+      255                       
+      256                       /* Write out all configuration parameters to the registry,
+      257                          including those controlled by the detailed configuration
+
+  ✓  ReadFile  Scrnsave.c → Read lines 240-300 of 435 from Scrnsave.c
+  ✓  ReadFile  Scrnsave.c → Read lines 380-435 of 435 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+2, -0)
+
+      291                regStore("Altitude", siteAltD);
+      292
+      293                regStore("ImageSize", imageSize);
+      294 +              regStore("RecalcTime", recalcTime);
+      295 +              regStore("RepositionTime", repositionTime);
+      296                RegCloseKey(keyh);
+      297        }
+      298   }
+
+  ✓  ReadFile  Scrnsave.c → Read lines 390-437 of 437 from Scrnsave.c
+  ✓  Edit  Scrnsave.c → Accepted (+6, -0)
+
+      402               siteAlt = 35775;            // Reset ridiculous altitudes to default
+      403           }
+      404           regGet("ImageSize", imageSize);
+      405 +         regGet("RecalcTime", recalcTime);
+      406 +         regGet("RepositionTime", repositionTime);
+      407 +         if (recalcTime <= 0) recalcTime = 2;
+      408 +         if (repositionTime <= 0) repositionTime = 10;
+      409
+      410           RegCloseKey(keyh);
+      411   #undef regGet
+      ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+      427
+      428           siteAlt = 35775; 
+      429           imageSize = 0; 
+      430 +         recalcTime = 2;
+      431 +         repositionTime = 10;
+      432       }
+      433   }
+      434
+
+  ✓  ReadFile  Viewfrom.c → Read lines 770-790 of 876 from Viewfrom.c
+  ✓  Edit  Viewfrom.c → Accepted (+1, -1)
+
+      776      instant is costly.  If we're running in real time, only  do
+      777      it every PROJINT seconds.  */
+      778
+      779 - if ((cctime < lctime) || ((cctime - lctime) > PROJINT)) {
+      779 + if ((cctime < lctime) || ((cctime - lctime) > (recalcTime * 60L))) {
+      780       projillum(wtab, ImageWid, ImageHgt, sundec);
+      781       wtabs = wtab;
+      782       wtab = wtab1;
+
+
+  ✓  ReadFile  Earth.c → Read lines 330-345 of 426 from Earth.c
+  ✓  Edit  Earth.c → Accepted (+1, -1)
+
+      334      rectangular window.  This prevents burning in the phosphor by
+      335      the constant parts of the map. */ 
+      336
+      337 - if ((cctime - rptime) > (RepositionTime * 60L)) {
+      337 + if ((cctime - rptime) > (repositionTime * 60L)) {
+      338       offX = targetRect.left + (int) (((width - isize) * ((long) rand())) / RAND_MAX);
+      339       offY = targetRect.top + (int) ((((height - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
+      340       offY = max(offY, targetRect.top + tmx.tmHeight + 1);
+
+  Resolved Combo Box Population and Configuration: Summarize the resolution of the combo box issue and configuration persistence.
+
+
+✦ Problem je uspješno riješen!
+
+  Uzrok problema
+  Win32 aplikacije koje koriste standardne dijaloške okvire (bez MFC-a ili ATL-a) ne procesiraju automatski DLGINIT resurse generirane iz resource editora za COMBOBOX kontrole. Zbog toga se stavke
+  ("1;2;5;10;" i "5;10;20;30;60") nisu prikazivale.
+
+  Rješenje
+   1. Programsko popunjavanje u WM_INITDIALOG (Scrnsave.c):
+      - Dodana je eksplicitna inicijalizacija s porukom CB_ADDSTRING za IDC_COMBO1 ("1", "2", "5", "10") i IDC_COMBO2 ("5", "10", "20", "30", "60").
+   2. Perzistencija u registru:
+      - Vrijednosti za RecalcTime i RepositionTime sada se automatski spremaju u Windows registar pri kliku na OK (IDOK) te se učitavaju pri otvaranju dijaloga.
+   3. Povezivanje s logikom screensavera:
+      - Izračun recalculation intervala (Viewfrom.c) i reposition intervala (Earth.c) sada koristi dinamičke postavke umjesto fiksnih makroa.
+
+

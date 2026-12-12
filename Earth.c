@@ -334,7 +334,7 @@ WindowProc(ScreenSaverProc)
                    rectangular window.  This prevents burning in the phosphor by
                    the constant parts of the map. */ 
                 
-                if ((cctime - rptime) > (RepositionTime * 60L)) {
+                if ((cctime - rptime) > (repositionTime * 60L)) {
                     offX = targetRect.left + (int) (((width - isize) * ((long) rand())) / RAND_MAX);
                     offY = targetRect.top + (int) ((((height - (tmx.tmHeight + 1)) - isize) * ((long) rand())) / RAND_MAX);
                     offY = max(offY, targetRect.top + tmx.tmHeight + 1);

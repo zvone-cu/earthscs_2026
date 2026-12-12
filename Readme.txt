@@ -1,7 +1,7 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 4.4 Release Notes
+                      Version 4.5 Release Notes
 
                       by  John Walker, http://www.fourmilab.ch/
                       , Zvone C., zvone.cu@gmail.com (email/paypal)   
@@ -173,3 +173,5 @@ Version 4.2 (22 Nov 2026): Choosing which display (first,second,all) added in se
 Version 4.3 (25 Nov 2026): Added support for choosing 3. possible display in settings
 
 Version 4.4 (12 Dec 2026): Rendering time changed from 10 to 2 min 
+
+Version 4.5 (12 Dec 2026): Added config params for recalculation time and reposition time with defaults 2 min and 10 min

@@ -37,6 +37,8 @@
 #define IDC_RADIO2                      1022
 #define IDC_RADIO3                      1023
 #define IDC_RADIO4                      1024
+#define IDC_COMBO1                      1025
+#define IDC_COMBO2                      1026
 #define IDS_AUTO                        2000
 #define IDS_BILLSHIT_NORTH              2001
 #define IDS_BILLSHIT_SOUTH              2002
@@ -60,9 +62,9 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        117
+#define _APS_NEXT_RESOURCE_VALUE        118
 #define _APS_NEXT_COMMAND_VALUE         101
-#define _APS_NEXT_CONTROL_VALUE         1025
+#define _APS_NEXT_CONTROL_VALUE         1027
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

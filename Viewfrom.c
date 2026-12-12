@@ -776,7 +776,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
        instant is costly.  If we're running in real time, only  do
        it every PROJINT seconds.  */
 
-    if ((cctime < lctime) || ((cctime - lctime) > PROJINT)) {
+    if ((cctime < lctime) || ((cctime - lctime) > (recalcTime * 60L))) {
         projillum(wtab, ImageWid, ImageHgt, sundec);
         wtabs = wtab;
         wtab = wtab1;

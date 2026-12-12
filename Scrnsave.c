@@ -48,6 +48,8 @@ int lonSec;
 static char szNightLights[] = "NightLights";
 BOOL nightLights;
 int monitorChoice = 3;
+int recalcTime = 2;
+int repositionTime = 10;
 
 BOOL CALLBACK EnumMonitorProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData) {
     MONITOR_DATA* data = (MONITOR_DATA*) dwData;
@@ -115,17 +117,17 @@ DialogueProc(ScreenSaverConfigureDialog)
 {
 	static HWND hIDOK;
 	BOOL intok;
-	int is;
+	int is, rt, rept;
 
     switch (message) {
         case WM_INITDIALOG:
             GetIniEntries();
             GetIniSettings();
 
-			CheckDlgButton(hDlg, IDC_VF_SUN, viewfrom == DAYVIEW); 
-			CheckDlgButton(hDlg, IDC_VF_MOON, viewfrom == MOONVIEW); 
-			CheckDlgButton(hDlg, IDC_VF_NIGHT, viewfrom == NIGHTVIEW); 
-			CheckDlgButton(hDlg, IDC_VF_LATLON, viewfrom == OBSLOCVIEW); 
+			CheckDlgButton(hDlg, IDC_VF_SUN, viewfrom == DAYVIEW);
+			CheckDlgButton(hDlg, IDC_VF_MOON, viewfrom == MOONVIEW);
+			CheckDlgButton(hDlg, IDC_VF_NIGHT, viewfrom == NIGHTVIEW);
+			CheckDlgButton(hDlg, IDC_VF_LATLON, viewfrom == OBSLOCVIEW);
 			SetDlgItemInt(hDlg, IDC_CONF_ALTITUDE, (DWORD) siteAlt, FALSE);
 
 			SetDlgItemInt(hDlg, IDC_CONF_LATDEG, abs(latDeg), FALSE);
@@ -177,6 +179,24 @@ DialogueProc(ScreenSaverConfigureDialog)
 				SetDlgItemInt(hDlg, IDC_IMAGE_SIZE, imageSize, FALSE);
 			}
 
+			{
+				HWND hCombo1 = GetDlgItem(hDlg, IDC_COMBO1);
+				HWND hCombo2 = GetDlgItem(hDlg, IDC_COMBO2);
+
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "1");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "2");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "5");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "10");
+				SetDlgItemInt(hDlg, IDC_COMBO1, recalcTime, FALSE);
+
+				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "5");
+				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "10");
+				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "20");
+				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "30");
+				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "60");
+				SetDlgItemInt(hDlg, IDC_COMBO2, repositionTime, FALSE);
+			}
+
             hIDOK = GetDlgItem(hDlg, IDOK);
             return TRUE;
 
@@ -197,7 +217,7 @@ DialogueProc(ScreenSaverConfigureDialog)
 					latMin = GetDlgItemInt(hDlg, IDC_CONF_LATMIN, NULL, FALSE);
 					latSec = GetDlgItemInt(hDlg, IDC_CONF_LATSEC, NULL, FALSE);
 					latSgn = IsDlgButtonChecked(hDlg, IDC_CONF_LAT_SOUTH);
-                    
+
 					lonDeg = GetDlgItemInt(hDlg, IDC_CONF_LONGDEG, NULL, FALSE);
 					lonMin = GetDlgItemInt(hDlg, IDC_CONF_LONGMIN, NULL, FALSE);
 					lonSec = GetDlgItemInt(hDlg, IDC_CONF_LONGSEC, NULL, FALSE);
@@ -222,6 +242,15 @@ DialogueProc(ScreenSaverConfigureDialog)
 						imageSize = is;
 					} else {
 						imageSize = 0;
+					}
+
+					rt = GetDlgItemInt(hDlg, IDC_COMBO1, &intok, FALSE);
+					if (intok && rt > 0) {
+						recalcTime = rt;
+					}
+					rept = GetDlgItemInt(hDlg, IDC_COMBO2, &intok, FALSE);
+					if (intok && rept > 0) {
+						repositionTime = rept;
 					}
 					
 					/* Write out all configuration parameters to the registry,
@@ -262,6 +291,8 @@ DialogueProc(ScreenSaverConfigureDialog)
 								regStore("Altitude", siteAltD);
 
 								regStore("ImageSize", imageSize);
+								regStore("RecalcTime", recalcTime);
+								regStore("RepositionTime", repositionTime);
 								RegCloseKey(keyh);
 						}
                    }
@@ -371,6 +402,10 @@ void GetIniSettings(void)
 			siteAlt = 35775;			// Reset ridiculous altitudes to default
 		}
 		regGet("ImageSize", imageSize);
+		regGet("RecalcTime", recalcTime);
+		regGet("RepositionTime", repositionTime);
+		if (recalcTime <= 0) recalcTime = 2;
+		if (repositionTime <= 0) repositionTime = 10;
 
 		RegCloseKey(keyh);
 #undef regGet
@@ -392,6 +427,8 @@ void GetIniSettings(void)
 
 		siteAlt = 35775; 
 		imageSize = 0; 
+		recalcTime = 2;
+		repositionTime = 10;
 	}
 }
 

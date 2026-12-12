@@ -24,7 +24,7 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 // Dialog
 //
 
-DLG_SCRNSAVECONFIGURE DIALOGEX 34, 32, 201, 316
+DLG_SCRNSAVECONFIGURE DIALOGEX 34, 32, 203, 348
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
 CAPTION "Earth Screen Saver"
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
@@ -47,9 +47,9 @@ BEGIN
     CONTROL         "Show ligh&ts on night side",IDC_CONF_NIGHT_LIGHTS,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,173,89,10
     EDITTEXT        IDC_IMAGE_SIZE,58,197,38,14,ES_AUTOHSCROLL
-    DEFPUSHBUTTON   "OK",IDOK,48,297,40,14,WS_GROUP
-    PUSHBUTTON      "Cancel",IDCANCEL,104,297,40,14
-    GROUPBOX        "View Earth from",IDC_STATIC,7,28,187,159
+    DEFPUSHBUTTON   "OK",IDOK,48,329,40,14,WS_GROUP
+    PUSHBUTTON      "Cancel",IDCANCEL,104,329,40,14
+    GROUPBOX        "View Earth from",IDC_STATIC,9,28,187,159
     LTEXT           "Deg",IDC_STATIC,42,103,14,8
     LTEXT           "Min",IDC_STATIC,82,103,12,8
     LTEXT           "Sec",IDC_STATIC,122,103,13,8
@@ -58,18 +58,22 @@ BEGIN
     LTEXT           "Min",IDC_STATIC,82,149,12,8
     LTEXT           "Sec",IDC_STATIC,122,149,13,8
     GROUPBOX        "Longitude",IDC_STATIC,14,132,171,36
-    CTEXT           "Version 4.4 -- December 2026",IDC_STATIC,38,6,120,8
+    CTEXT           "Version 4.5 -- December 2026",IDC_STATIC,38,6,120,8
     CTEXT           "by John Walker, Zvone C. ",IDC_STATIC,31,16,134,8
-    CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",IDC_STATIC,8,262,176,27
+    CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",IDC_STATIC,9,298,176,27
     LTEXT           "kilometres",IDC_STATIC,151,71,34,8
     RTEXT           "Image size",IDC_STATIC,11,199,43,8
-    ICON            ID_APP,IDC_STATIC,6,5,21,20,SS_REALSIZEIMAGE
+    ICON            ID_APP,IDC_STATIC,6,5,20,20,SS_REALSIZEIMAGE
     PUSHBUTTON      "Earth Image &Info",IDC_ABOUT_IMAGE,120,196,65,14
     CONTROL         "First",IDC_RADIO1,"Button",BS_AUTORADIOBUTTON,19,235,30,10
     CONTROL         "Second",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,61,235,39,10
     CONTROL         "All",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,157,235,23,10
     GROUPBOX        "Monitor",IDC_STATIC,6,222,179,31
     CONTROL         "Third",IDC_RADIO4,"Button",BS_AUTORADIOBUTTON,113,235,32,10
+    COMBOBOX        IDC_COMBO1,110,260,72,66,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Recalculation time /min",IDC_STATIC,13,260,92,12
+    COMBOBOX        IDC_COMBO2,110,278,71,65,CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Reposition time /min",IDC_STATIC,13,278,65,8
 END
 
 DLG_CREDITS DIALOG 0, 0, 186, 175
@@ -151,8 +155,8 @@ GUIDELINES DESIGNINFO
 BEGIN
     DLG_SCRNSAVECONFIGURE, DIALOG
     BEGIN
-        RIGHTMARGIN, 194
-        BOTTOMMARGIN, 311
+        RIGHTMARGIN, 196
+        BOTTOMMARGIN, 343
     END
 
     DLG_CREDITS, DIALOG
@@ -173,6 +177,33 @@ END
 
 DLG_SCRNSAVECONFIGURE AFX_DIALOG_LAYOUT
 BEGIN
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+DLG_SCRNSAVECONFIGURE DLGINIT
+BEGIN
+    IDC_COMBO1, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO1, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO1, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO1, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO2, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO2, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO2, 0x403, 3, 0
+0x3032, "\000" 
+    IDC_COMBO2, 0x403, 6, 0
+0x3033, 0x362c, 0x0030, 
     0
 END
 

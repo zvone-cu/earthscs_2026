@@ -95,8 +95,6 @@ typedef RGBQUAD *LPRGBQUAD;
 #define dtr(x) ((x) * (PI / 180.0))                       /* Degree->Radian */
 #define rtd(x) ((x) / (PI / 180.0))                       /* Radian->Degree */
 
-#define RepositionTime	10		// Reposition image every RepositionTime minutes
-
 //  Determine number of elements in an array
 
 #define ELEMENTS(array) (sizeof(array)/sizeof((array)[0]))
@@ -138,6 +136,8 @@ extern int ImageWid, ImageHgt;	// Image width and height
 extern char *tzName[2];			// Time zone names
 extern int viewfrom;			// Selected view
 extern int imageSize;			// Image size
+extern int recalcTime;          // Recalculation time in minutes
+extern int repositionTime;      // Reposition time in minutes
 
 #define WindowProc(x) LRESULT CALLBACK x(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 
