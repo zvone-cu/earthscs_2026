@@ -10,7 +10,7 @@
 #include "linalg.h"
 
 #define TERMINC  100						// Circle segments for terminator
-#define PROJINT  (60 * 10)					/* Frequency of seasonal recalculation
+#define PROJINT  (60 * 2)					/* Frequency of seasonal recalculation
 											   in seconds. */
 
 static int lleft, lwid, lhgt;				// Logical drawing area upper corner and size

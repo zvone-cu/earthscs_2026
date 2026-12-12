@@ -1,7 +1,7 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 4.3 Release Notes
+                      Version 4.4 Release Notes
 
                       by  John Walker, http://www.fourmilab.ch/
                       , Zvone C., zvone.cu@gmail.com (email/paypal)   
@@ -171,3 +171,5 @@ Version 4.1 (20 Nov 2026): Displays earth only on main screen. Text changed to g
 Version 4.2 (22 Nov 2026): Choosing which display (first,second,all) added in settings
 
 Version 4.3 (25 Nov 2026): Added support for choosing 3. possible display in settings
+
+Version 4.4 (12 Dec 2026): Rendering time changed from 10 to 2 min 
