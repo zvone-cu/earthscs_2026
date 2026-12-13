@@ -1211,3 +1211,89 @@ v4.5:
       - Izračun recalculation intervala (Viewfrom.c) i reposition intervala (Earth.c) sada koristi dinamičke postavke umjesto fiksnih makroa.
 
 
+
+v4.6
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > slika zemlje se refresha i ponovo iscrta samo kad nastupi repositionTime=10 min, a ne i kad nastupi recalcTime=2 min. Ispravi kod da se slika izračuna i iscrta ponovo za svaki recalcTime, a za svaki 
+   repositionTime da se i dalje repozicionira na ekranu kao i dosad                                                                                                                                       
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Researching timer and refresh logic: Search for repositionTime and recalcTime in the codebase to understand how earth image recalculation and repositioning are handled.
+
+  ✓  SearchText  'repositionTime|recalcTime' within ./ → Found 47 matches
+  ✓  ReadFile  Earth.c → Read lines 300-380 of 426 from Earth.c
+  ✓  ReadFile  Viewfrom.c → Read lines 740-820 of 876 from Viewfrom.c
+  ✓  SearchText  'lctime|rptime|faketime|WM_TIMER' within ./ → Found 52 matches
+  ✓  ReadFile  Earth.c → Read lines 90-250 of 426 from Earth.c
+  ✓  ReadFile  Earth.c → Read lines 260-360 of 426 from Earth.c
+  ✓  ReadFile  Earth.c → Read lines 361-426 of 426 from Earth.c
+  ✓  ReadFile  Viewfrom.c → Read lines 730-876 of 876 from Viewfrom.c
+  ✓  ReadFile  Viewfrom.c → Read lines 1-200 of 876 from Viewfrom.c
+  ✓  SearchText  'recalcTime|repositionTime|rptime|lctime' within ./ → Found 61 matches
+  ✓  SearchText  'timeYet' within ./ → Found 3 matches
+  ✓  ReadFile  Viewfrom.c → Read lines 690-770 of 876 from Viewfrom.c
+  ✓  ReadFile  Viewfrom.c → Read lines 710-760 of 876 from Viewfrom.c
+  ✓  SearchText  'recalcTime' within ./ → Found 20 matches
+  ✓  ReadFile  Viewfrom.c → Read lines 720-795 of 876 from Viewfrom.c
+  ✓  Edit  Viewfrom.c → Accepted (+3, -0)
+
+      725   drawStart = GetTickCount();                    // Current tick count
+      726   timeYet = drawStart >= (lastDrawEnd + (2 * lastDrawTime));
+      727
+      728 + time(&cctime);                // Get current time for recalc check
+      729 + 
+      730   /* One more trick--if this is a pure repaint to repair screen damage
+      731      (e.g. the satellite hasn't changed), and we have a backing bitmap,
+      732      and it isn't time to recalculate, just repair with the bitmap.
+      735
+      736   panel = hWnd;
+      737   if ((svdib != NULL) && !repositioned &&
+      738 +     ((cctime >= lctime) && ((cctime - lctime) <= (recalcTime * 60L))) &&
+      739       (!timeYet || ((bslat == Bres(satlat)) &&
+      740                     (bslon == Bres(satlon)) &&
+      741                     (bsalt == ((long) satalt))
+
+  Refreshed and Recalculated Earth Image on recalcTime: Recap the modification made to refresh and recalculate the earth image on every recalcTime while keeping repositionTime behavior intact.
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell git diff Viewfrom.c                                                                                                                                                                       │
+│                                                                                                                                                                                                    │
+│ ... first 122 lines hidden (Ctrl+O to show) ...                                                                                                                                                    │
+│     --rotate-to <path>    show the change in the specified path first                                                                                                                              │
+│     --skip-to <path>      skip the output to the specified path                                                                                                                                    │
+│     --find-object <object-id>                                                                                                                                                                      │
+│                           look for differences that change the number of occurrences of the specified object                                                                                       │
+│     --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]                                                                                                                                                      │
+│                           select files by diff type                                                                                                                                                │
+│     --max-depth <depth>   maximum tree depth to recurse                                                                                                                                            │
+│     --output <file>       output to a specific file                                                                                                                                                │
+│                                                                                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+✦ Ispravio sam kod u Viewfrom.c tako da provjerava je li istekao recalcTime prije nego što se donese odluka o ranom povratku iz funkcije updviewfrom (korištenjem prethodno keširanog bitmapa svdib). 
+
+  Sada:
+   1. Za svaki recalcTime (npr. svakih 2 minute), uvjet za rani povratak više nije ispunjen, pa se slika zemlje ponovno izračunava (textureMapImage) i iscrtava na ekranu.
+   2. Za svaki repositionTime (npr. svakih 10 minuta), repositioned postavljen u Earth.c osigurava da se slika i dalje premješta (repozicionira) na ekranu kao i dosad.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > znači za svakih 10 minuta ako je repositionTime=10 a recalcTime=2, on radi i rekalkulaciju i repoziciju?                                                                                               
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+✦ Tako je! Budući da je repositionTime (10 minuta) veći od recalcTime (2 minute) (ili općenito kad god nastupi 10-minutni interval), u tom trenutku će isteći i recalcTime i repositionTime, pa će program
+  napraviti i ponovni izračun/iscrtavanje slike (recalcTime) i repozicioniranje na ekranu (repositionTime). 
+
+  U međuvremenu, na svakih 2 minute (kada istekne samo recalcTime, a 10 minuta još nije prošlo), radit će samo osvježavanje i izračun/iscrtavanje slike bez promjene pozicije na ekranu.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > a koliko često on radi sve te provjere?                                                                                                                                                                
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+✦ Sve te provjere obavljaju se svake 1 sekunde. 
+
+  Naime, u Earth.c je postavljen Windows tajmer (SetTimer(hWnd, 1, 1000u, NULL);) koji svakih 1000 milisekundi (1 sekundu) šalje WM_TIMER poruku. Ta poruka poziva InvalidateRect, što pokreće WM_PAINT, a
+  unutar njega se poziva updviewfrom gdje se svake sekunde provjeravaju proteklo vrijeme, recalcTime i repositionTime.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > jel je to bio bag u originalnom kodu da nije radio rekalkulaciju kad istekne recalcTime?                                                                                                               
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+✦ Tako je, to je bio klasični bug (propust) u originalnom kodu. 
+
+  Iako su postavka i varijabla recalcTime postojale (i mogle su se mijenjati u postavkama/registru), logika za rani povratak iz funkcije (early return) u updviewfrom provjeravala je samo repositioned
+  (koji se palio tek na repositionTime) i poziciju satelita, ali ne i je li istekao recalcTime. Zbog toga su provjere za recalcTime bile preskakane i slika se nikad nije osvježavala na 2 minute, već
+  isključivo svakih 10 minuta na repositionTime.

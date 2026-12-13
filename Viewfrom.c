@@ -725,6 +725,8 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
 	drawStart = GetTickCount();					// Current tick count
 	timeYet = drawStart >= (lastDrawEnd + (2 * lastDrawTime));
 
+	time(&cctime);				// Get current time for recalc check
+
 	/* One more trick--if this is a pure repaint to repair screen damage
 	   (e.g. the satellite hasn't changed), and we have a backing bitmap,
 	   and it isn't time to recalculate, just repair with the bitmap.
@@ -733,6 +735,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
 
 	panel = hWnd;
 	if ((svdib != NULL) && !repositioned &&
+		((cctime >= lctime) && ((cctime - lctime) <= (recalcTime * 60L))) &&
 		(!timeYet || ((bslat == Bres(satlat)) &&
 					  (bslon == Bres(satlon)) &&
 					  (bsalt == ((long) satalt))
