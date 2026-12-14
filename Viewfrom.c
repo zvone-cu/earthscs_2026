@@ -735,7 +735,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
 
 	panel = hWnd;
 	if ((svdib != NULL) && !repositioned &&
-		((cctime >= lctime) && ((cctime - lctime) <= (recalcTime * 60L))) &&
+		((cctime >= lctime) && ((cctime - lctime) <= recalcTime )) &&
 		(!timeYet || ((bslat == Bres(satlat)) &&
 					  (bslon == Bres(satlon)) &&
 					  (bsalt == ((long) satalt))
@@ -779,7 +779,7 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
        instant is costly.  If we're running in real time, only  do
        it every PROJINT seconds.  */
 
-    if ((cctime < lctime) || ((cctime - lctime) > (recalcTime * 60L))) {
+    if ((cctime < lctime) || ((cctime - lctime) > recalcTime )) {
         projillum(wtab, ImageWid, ImageHgt, sundec);
         wtabs = wtab;
         wtab = wtab1;

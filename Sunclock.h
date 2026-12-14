@@ -136,7 +136,7 @@ extern int ImageWid, ImageHgt;	// Image width and height
 extern char *tzName[2];			// Time zone names
 extern int viewfrom;			// Selected view
 extern int imageSize;			// Image size
-extern int recalcTime;          // Recalculation time in minutes
+extern int recalcTime;          // Recalculation time in seconds
 extern int repositionTime;      // Reposition time in minutes
 
 #define WindowProc(x) LRESULT CALLBACK x(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)

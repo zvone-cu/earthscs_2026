@@ -48,7 +48,7 @@ int lonSec;
 static char szNightLights[] = "NightLights";
 BOOL nightLights;
 int monitorChoice = 3;
-int recalcTime = 2;
+int recalcTime = 30;
 int repositionTime = 10;
 
 BOOL CALLBACK EnumMonitorProc(HMONITOR hMonitor, HDC hdcMonitor, LPRECT lprcMonitor, LPARAM dwData) {
@@ -182,18 +182,24 @@ DialogueProc(ScreenSaverConfigureDialog)
 			{
 				HWND hCombo1 = GetDlgItem(hDlg, IDC_COMBO1);
 				HWND hCombo2 = GetDlgItem(hDlg, IDC_COMBO2);
+				
 
-				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "1");
-				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "2");
-				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "5");
-				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "10");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM)"5"); 
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM)"10");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM)"20");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "30");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "60");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "120");
+				SendMessage(hCombo1, CB_ADDSTRING, 0, (LPARAM) "300");
+				
 				SetDlgItemInt(hDlg, IDC_COMBO1, recalcTime, FALSE);
-
+				
 				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "5");
 				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "10");
 				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "20");
 				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "30");
 				SendMessage(hCombo2, CB_ADDSTRING, 0, (LPARAM) "60");
+				
 				SetDlgItemInt(hDlg, IDC_COMBO2, repositionTime, FALSE);
 			}
 
@@ -404,7 +410,7 @@ void GetIniSettings(void)
 		regGet("ImageSize", imageSize);
 		regGet("RecalcTime", recalcTime);
 		regGet("RepositionTime", repositionTime);
-		if (recalcTime <= 0) recalcTime = 2;
+		if (recalcTime <= 0) recalcTime = 30;
 		if (repositionTime <= 0) repositionTime = 10;
 
 		RegCloseKey(keyh);
@@ -427,7 +433,7 @@ void GetIniSettings(void)
 
 		siteAlt = 35775; 
 		imageSize = 0; 
-		recalcTime = 2;
+		recalcTime = 30;
 		repositionTime = 10;
 	}
 }
