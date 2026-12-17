@@ -71,7 +71,7 @@ typedef RGBQUAD *LPRGBQUAD;
 
 /*  Handy mathematical functions  */
 
-#ifdef abs
+#if !defined(__cplusplus) && defined(abs)
 #undef abs
 #endif
 
@@ -89,7 +89,9 @@ typedef RGBQUAD *LPRGBQUAD;
 #endif // MICROSOFT_CAN_T_COUNT_WORTH_BEANS 
 
 #define sgn(x) (((x) < 0) ? -1 : ((x) > 0 ? 1 : 0))       /* Extract sign */
+#ifndef __cplusplus
 #define abs(x) ((x) < 0 ? (-(x)) : (x))                   /* Absolute val */
+#endif
 #define fixangle(a) ((a) - 360.0 * (floor((a) / 360.0)))  /* Fix angle    */
 #define fixangr(a)  ((a) - (PI*2) * (floor((a) / (PI*2))))/* Fix angle in radians*/
 #define dtr(x) ((x) * (PI / 180.0))                       /* Degree->Radian */
@@ -147,6 +149,10 @@ extern int repositionTime;      // Reposition time in minutes
 
 //  Calculation functions from ASTRO.C
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern double jtime(struct tm *t);
 extern void jyear(double td, long *yy, int *mm, int *dd),
             jhms(double j, int *h, int *m, int *s);
@@ -158,6 +164,10 @@ extern double ucttoj(long year, int mon, int mday,
 extern void highmoon(double jd, double *l, double *b, double *r);
 extern double obliqeq(double jd);
 extern void ecliptoeq(double jd, double Lambda, double Beta, double *Ra, double *Dec);
+
+#ifdef __cplusplus
+}
+#endif
 
 //	From EARTH.C
 

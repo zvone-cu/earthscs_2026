@@ -2,7 +2,7 @@
 
 ![Earth Screen Saver](earthscr.png)
 
-### Version 4.8 Release Notes
+### Version 5.0 Release Notes
 
 **by  John Walker**, [http://www.fourmilab.ch/](http://www.fourmilab.ch/)  
 **, Zvone C.**, <zvone.cu@gmail.com> (email/paypal)   
@@ -97,3 +97,4 @@ For more information about Home Planet, visit the World-Wide Web page:
 - **Version 4.6 (13 Dec 2026):** Debug of recalculation time render logic
 - **Version 4.7 (14 Dec 2026):** Recalculation time unit in seconds instead minutes
 - **Version 4.8 (17 Dec 2026):** Recalculation time debug for sun, moon, and dark side modes
+- **Version 5.0 (17 Dec 2026):** Astronomic calculations switched to using of AA+ v2.75 libraries ([http://www.naughter.com/aa.html](http://www.naughter.com/aa.html))

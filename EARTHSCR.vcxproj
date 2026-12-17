@@ -32,6 +32,7 @@
     <SccProjectName />
     <SccLocalPath />
     <ProjectGuid>{FA0E2271-ADCD-4359-8DE6-274FE8454BDD}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -121,6 +122,9 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
@@ -135,8 +139,9 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </ClCompile>
     <Link>
+      <OptimizeReferences>true</OptimizeReferences>
       <AdditionalOptions>/MACHINE:I386 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\Release/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -157,6 +162,9 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <PreprocessorDefinitions>WIN32;_WIN64;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
@@ -169,9 +177,11 @@
       <ProgramDataBaseFileName>.\x64\Release/</ProgramDataBaseFileName>
       <WarningLevel>Level3</WarningLevel>
       <SuppressStartupBanner>true</SuppressStartupBanner>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\x64\Release/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -192,6 +202,8 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -206,7 +218,7 @@
     </ClCompile>
     <Link>
       <AdditionalOptions>/MACHINE:I386 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\Debug/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -227,6 +239,8 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Config|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -242,7 +256,7 @@
     </ClCompile>
     <Link>
       <AdditionalOptions>/MACHINE:I386 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\Debug/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -263,6 +277,8 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_WIN64;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -276,7 +292,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\x64\Debug/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -297,6 +313,8 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Config|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>.;aaplus;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_WIN64;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -311,7 +329,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>comctl32.lib;scrnsave.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;scrnsave.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>.\x64\Debug/EARTHSCR.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <ModuleDefinitionFile>.\earthscr.def</ModuleDefinitionFile>
@@ -331,7 +349,125 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Astro.c" />
+    <ClCompile Include="Astro.cpp" />
+    <ClCompile Include="aaplus\AA+.cpp" />
+    <ClCompile Include="aaplus\AAAberration.cpp" />
+    <ClCompile Include="aaplus\AAAngularSeparation.cpp" />
+    <ClCompile Include="aaplus\AABinaryStar.cpp" />
+    <ClCompile Include="aaplus\AACoordinateTransformation.cpp" />
+    <ClCompile Include="aaplus\AADiameters.cpp" />
+    <ClCompile Include="aaplus\AADynamicalTime.cpp" />
+    <ClCompile Include="aaplus\AAELP2000.cpp" />
+    <ClCompile Include="aaplus\AAELPMPP02.cpp" />
+    <ClCompile Include="aaplus\AAEarth.cpp" />
+    <ClCompile Include="aaplus\AAEclipses.cpp" />
+    <ClCompile Include="aaplus\AAEclipticalElements.cpp" />
+    <ClCompile Include="aaplus\AAElementsPlanetaryOrbit.cpp" />
+    <ClCompile Include="aaplus\AAElliptical.cpp" />
+    <ClCompile Include="aaplus\AAEquationOfTime.cpp" />
+    <ClCompile Include="aaplus\AAEquinoxesAndSolstices.cpp" />
+    <ClCompile Include="aaplus\AAEquinoxesAndSolstices2.cpp" />
+    <ClCompile Include="aaplus\AAFK5.cpp" />
+    <ClCompile Include="aaplus\AAGalileanMoons.cpp" />
+    <ClCompile Include="aaplus\AAGlobe.cpp" />
+    <ClCompile Include="aaplus\AAHyperbolic.cpp" />
+    <ClCompile Include="aaplus\AAIlluminatedFraction.cpp" />
+    <ClCompile Include="aaplus\AAInterpolate.cpp" />
+    <ClCompile Include="aaplus\AAJupiter.cpp" />
+    <ClCompile Include="aaplus\AAKepler.cpp" />
+    <ClCompile Include="aaplus\AAMars.cpp" />
+    <ClCompile Include="aaplus\AAMercury.cpp" />
+    <ClCompile Include="aaplus\AAMoon.cpp" />
+    <ClCompile Include="aaplus\AAMoonIlluminatedFraction.cpp" />
+    <ClCompile Include="aaplus\AAMoonMaxDeclinations.cpp" />
+    <ClCompile Include="aaplus\AAMoonMaxDeclinations2.cpp" />
+    <ClCompile Include="aaplus\AAMoonNodes.cpp" />
+    <ClCompile Include="aaplus\AAMoonNodes2.cpp" />
+    <ClCompile Include="aaplus\AAMoonPerigeeApogee.cpp" />
+    <ClCompile Include="aaplus\AAMoonPerigeeApogee2.cpp" />
+    <ClCompile Include="aaplus\AAMoonPhases.cpp" />
+    <ClCompile Include="aaplus\AAMoonPhases2.cpp" />
+    <ClCompile Include="aaplus\AANearParabolic.cpp" />
+    <ClCompile Include="aaplus\AANeptune.cpp" />
+    <ClCompile Include="aaplus\AANodes.cpp" />
+    <ClCompile Include="aaplus\AANutation.cpp" />
+    <ClCompile Include="aaplus\AAParabolic.cpp" />
+    <ClCompile Include="aaplus\AAParallactic.cpp" />
+    <ClCompile Include="aaplus\AAParallax.cpp" />
+    <ClCompile Include="aaplus\AAPhysicalJupiter.cpp" />
+    <ClCompile Include="aaplus\AAPhysicalMars.cpp" />
+    <ClCompile Include="aaplus\AAPhysicalMoon.cpp" />
+    <ClCompile Include="aaplus\AAPhysicalSun.cpp" />
+    <ClCompile Include="aaplus\AAPlanetPerihelionAphelion.cpp" />
+    <ClCompile Include="aaplus\AAPlanetPerihelionAphelion2.cpp" />
+    <ClCompile Include="aaplus\AAPlanetaryPhenomena.cpp" />
+    <ClCompile Include="aaplus\AAPlanetaryPhenomena2.cpp" />
+    <ClCompile Include="aaplus\AAPluto.cpp" />
+    <ClCompile Include="aaplus\AAPrecession.cpp" />
+    <ClCompile Include="aaplus\AARefraction.cpp" />
+    <ClCompile Include="aaplus\AARiseTransitSet.cpp" />
+    <ClCompile Include="aaplus\AARiseTransitSet2.cpp" />
+    <ClCompile Include="aaplus\AASaturn.cpp" />
+    <ClCompile Include="aaplus\AASaturnMoons.cpp" />
+    <ClCompile Include="aaplus\AASaturnRings.cpp" />
+    <ClCompile Include="aaplus\AASidereal.cpp" />
+    <ClCompile Include="aaplus\AAStellarMagnitudes.cpp" />
+    <ClCompile Include="aaplus\AASun.cpp" />
+    <ClCompile Include="aaplus\AAUranus.cpp" />
+    <ClCompile Include="aaplus\AAVSOP2013.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_EAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_EMB.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87A_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_EAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87B_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_EAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87C_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_EAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87D_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_EAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_SUN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87E_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_EMB.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_JUP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_MAR.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_MER.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_NEP.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_SAT.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_URA.cpp" />
+    <ClCompile Include="aaplus\AAVSOP87_VEN.cpp" />
+    <ClCompile Include="aaplus\AAVenus.cpp" />
+    <ClCompile Include="aaplus\stdafx.cpp" />
     <ClCompile Include="Earth.c" />
     <ClCompile Include="Screamsv.c" />
     <ClCompile Include="Scrnsave.c" />
