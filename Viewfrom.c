@@ -736,10 +736,13 @@ void updviewfrom(HWND hWnd, int isize, int offX, int offY,
 	panel = hWnd;
 	if ((svdib != NULL) && !repositioned &&
 		((cctime >= lctime) && ((cctime - lctime) <= recalcTime )) &&
-		(!timeYet || ((bslat == Bres(satlat)) &&
+		(
+		 (viewfrom == OBSLOCVIEW && (!timeYet || ((bslat == Bres(satlat)) &&
 					  (bslon == Bres(satlon)) &&
 					  (bsalt == ((long) satalt))
-					 )
+					 )))
+		 ||
+		 (viewfrom != OBSLOCVIEW)
 		)
 	   ) {
 		return;

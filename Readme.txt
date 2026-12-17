@@ -1,7 +1,7 @@
 
                     Earth Screen Saver for Windows
                                                 
-                      Version 4.7 Release Notes
+                      Version 4.8 Release Notes
 
                       by  John Walker, http://www.fourmilab.ch/
                       , Zvone C., zvone.cu@gmail.com (email/paypal)   
@@ -179,3 +179,5 @@ Version 4.5 (12 Dec 2026): Added config params for recalculation time and reposi
 Version 4.6 (13 Dec 2026): Debug of recalculation time render logic
 
 Version 4.7 (14 Dec 2026): Recalculation time unit in seconds instead minutes
+
+Version 4.8 (17 Dec 2026): Recalculation time debug for sun, moon, and dark side modes

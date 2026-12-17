@@ -58,7 +58,7 @@ BEGIN
     LTEXT           "Min",IDC_STATIC,82,149,12,8
     LTEXT           "Sec",IDC_STATIC,122,149,13,8
     GROUPBOX        "Longitude",IDC_STATIC,14,132,171,36
-    CTEXT           "Version 4.7 -- 14. December 2026",IDC_STATIC,38,6,144,8
+    CTEXT           "Version 4.8 -- 17. December 2026",IDC_STATIC,38,6,144,8
     CTEXT           "by John Walker, Zvone C. ",IDC_STATIC,31,16,134,8
     CTEXT           "For other free astronomy and utility software, vist my World-Wide Web home page: http://www.fourmilab.ch/",IDC_STATIC,9,298,176,27
     LTEXT           "kilometres",IDC_STATIC,151,71,34,8

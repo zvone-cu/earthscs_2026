@@ -1340,3 +1340,88 @@ v4.6
   Izračun i teksturno mapiranje (textureMapImage) na današnjim višekorijnskim procesorima traju tek nekoliko milisekundi. Uz to, kod ima ugrađenu zaštitu (timeYet) koja sprječava da troši previše
   resursa. Postavljanje recalcTime na 1 minutu (ili čak i češće) za današnji hardver je potpuno beznačajno opterećenje.
 
+
+
+
+v.4.8
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > u modu rada kad prikazuje day side, night side i view from moon, ne uzima u obzir recalcTime. promjeni da rekalkulira i iscrtava tek kad istekne recalcTime, kao što to radi  u modu "above location"  
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+
+  Researching recalcTime and display modes: 
+  Search for recalcTime usage and different modes in the codebase to understand how above location mode vs day/night/moon view modes handle timing and recalculations.
+
+  ✓  SearchText  'recalcTime' within ./ → Found 40 matches
+  ✓  SearchText  'upd|View|Moon|Day|Night|Earth' within ./ → Found 100 matches (limited)
+  ✓  SearchText  'OBSLOCVIEW|viewfrom' within ./ → Found 65 matches
+  ✓  ReadFile  Earth.c → Read lines 300-426 of 426 from Earth.c
+  ✓  ReadFile  Viewfrom.c → Read lines 690-876 of 879 from Viewfrom.c
+  ✓  ReadFile  Earth.c → Read lines 1-300 of 426 from Earth.c
+  ✓  SearchText  'recalcTime' within AI_debug_log_2026.hr.txt → Found 30 matches
+  ✓  ReadFile  AI_debug_log_2026.hr.txt → Read lines 1170-1320 of 1343 from AI_debug_log_2026.hr.txt
+  ✓  SearchText  'DAYVIEW|NIGHTVIEW|MOONVIEW|OBSLOCVIEW' within ./ → Found 31 matches
+  ✓  ReadFile  Viewfrom.c → Read lines 720-765 of 879 from Viewfrom.c
+  ✓  SearchText  'recalcTime' within Scrnsave.c → Found 7 matches
+  ✓  ReadFile  Scrnsave.c → Read lines 180-270 of 449 from Scrnsave.c
+  ✓  ReadFile  Viewfrom.c → Read lines 1-50 of 879 from Viewfrom.c
+  ✓  ReadFile  Viewfrom.c → Read lines 730-765 of 879 from Viewfrom.c
+  ✓  ReadFile  Viewfrom.c → Read lines 730-750 of 879 from Viewfrom.c
+  ✓  SearchText  'recalcTime' within ./ → Found 40 matches
+  ✓  ReadFile  Viewfrom.c → Read lines 770-795 of 879 from Viewfrom.c
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✓  Shell git status                                                                                                                                                                                │
+│                                                                                                                                                                                                    │
+│ fatal: detected dubious ownership in repository at '/home/zvone/git_opensource_host/earthscs_2026'                                                                                                 │
+│ To add an exception for this directory, call:                                                                                                                                                      │
+│                                                                                                                                                                                                    │
+│         git config --global --add safe.directory /home/zvone/git_opensource_host/earthscs_2026                                                                                                     │
+│                                                                                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ✓  ReadFile  Viewfrom.c → Read lines 730-755 of 879 from Viewfrom.c
+  Implementing recalcTime support for Day, Night, and Moon views: 
+  Update Viewfrom.c so that day side, night side, and view from moon modes respect recalcTime without being prematurely invalidated by continuous Sun/Moon position changes every second.
+
+  ✓  Edit  Viewfrom.c → Accepted (+5, -2)
+
+      736   panel = hWnd;
+      737   if ((svdib != NULL) && !repositioned &&
+      738       ((cctime >= lctime) && ((cctime - lctime) <= recalcTime )) &&
+      739 -     (!timeYet || ((bslat == Bres(satlat)) &&
+      739 +     (
+      740 +      (viewfrom == OBSLOCVIEW && (!timeYet || ((bslat == Bres(satlat)) &&
+      741                     (bslon == Bres(satlon)) &&
+      742                     (bsalt == ((long) satalt))
+      742 -                  )
+      743 +                  )))
+      744 +      ||
+      745 +      (viewfrom != OBSLOCVIEW)
+      746       )
+      747      ) {
+      748       return;
+
+
+✦ I have updated Viewfrom.c in the updviewfrom function. 
+
+  Summary of Changes:
+   - Modified the early-return condition for backing bitmaps (svdib) when recalcTime has not yet expired.
+   - For DAYVIEW, NIGHTVIEW, and MOONVIEW (viewfrom != OBSLOCVIEW), the code now correctly respects recalcTime and reuses the cached bitmap without being prematurely invalidated every second by minute
+     continuous changes in Sun/Moon (satellite) coordinates—just like the "above location" (OBSLOCVIEW) mode does.
+   - Once recalcTime expires (or repositionTime triggers a screen shift via repositioned), it proceeds to recalculate and redraw the Earth image.
+
+  Next Steps:
+   - Review the code changes and verify structural and stylistic integrity.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > možeš li objasniti zašto nije radilo dosad                                                                                                                                                             
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+✦ Razlog zašto u modovima Day, Night i Moon postavka recalcTime dosad nije radila leži u sljedećem:
+
+   1. Kontinuirano pomicanje središta pogleda: U ovim modovima središte prikaza predstavlja položaj Sunca ili Mjeseca. Kako vrijeme prolazi, Zemlja rotira i položaj Sunca/Mjeseca se mijenja svake
+      sekunde za maleni djelić stupnja.
+   2. Strogi uvjet satelitske pozicije: U funkciji updviewfrom, logika za rani povratak (korištenje keširane slike svdib) zahtijevala je da se koordinate pogleda ne mijenjaju (bslat == Bres(satlat),
+      bslon == Bres(satlon)). Budući da su se koordinate Sunca/Mjeseca neprestano mijenjale, taj uvjet bi se svak sekunde rušio.
+   3. Posljedica: Provjera recalcTime bila je pregažena, pa je program za svaki "tick" tajmera (svake 1 sekunde) ponovno računao i iscrtavao cijelu sliku umjesto da čeka da istekne recalcTime. 
+
+  Sada je taj uvjet odvojen: za OBSLOCVIEW (iznad lokacije) i dalje vrijedi provjera statične lokacije, dok za Day, Night i Moon modove sustav ispravno poštuje zadanu pauzu recalcTime prije ponovnog
+  izračuna i iscrtavanja.
+
